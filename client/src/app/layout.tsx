@@ -1,13 +1,13 @@
-import "./globals.css";
-import { Metadata } from "next";
-import { Jura } from "next/font/google";
-import { Header } from "@/components/Header";
+import './globals.css';
+import { Metadata } from 'next';
+import { Jura } from 'next/font/google';
+import { Header } from '@/components/Header';
 
-const juraFont = Jura({ subsets: ["latin"] });
+const juraFont = Jura({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-	title: "My Blog",
-	description: "A Blog by Max Ryan Synnott",
+	title: 'My Blog',
+	description: 'A Blog by Max Ryan Synnott',
 };
 
 export default function RootLayout({

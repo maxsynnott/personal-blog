@@ -1,4 +1,4 @@
-import { BlocksRenderer } from "@strapi/blocks-react-renderer";
+import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 
 export default async function Page({ params }: { params: { slug: string } }) {
 	const response = await fetch(
@@ -7,11 +7,11 @@ export default async function Page({ params }: { params: { slug: string } }) {
 			headers: {
 				Authorization: `Bearer ${process.env.STRAPI_API_KEY}`,
 			},
-		}
+		},
 	);
 
 	if (!response.ok) {
-		throw new Error("Failed to fetch article");
+		throw new Error('Failed to fetch article');
 	}
 
 	const {
@@ -40,11 +40,11 @@ export async function generateStaticParams() {
 			headers: {
 				Authorization: `Bearer ${process.env.STRAPI_API_KEY}`,
 			},
-		}
+		},
 	);
 
 	if (!response.ok) {
-		throw new Error("Failed to fetch article");
+		throw new Error('Failed to fetch article');
 	}
 
 	const { data }: { data: { id: number; attributes: { slug: string } }[] } =

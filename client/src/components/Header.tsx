@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 type LinkDef = {
 	text: string;
@@ -10,12 +10,12 @@ type LinkDef = {
 
 const links: LinkDef[] = [
 	{
-		text: "Home",
-		href: "/",
+		text: 'Home',
+		href: '/',
 	},
 	{
-		text: "Articles",
-		href: "/articles",
+		text: 'Articles',
+		href: '/articles',
 	},
 ];
 
@@ -27,10 +27,16 @@ export const Header = () => {
 			{links.map(({ text, href }) => {
 				const isActive = pathname === href;
 
-				const textColorClass = isActive ? "text-blue-500" : "text-black";
+				const textColorClass = isActive
+					? 'text-blue-500'
+					: 'text-black';
 
 				return (
-					<Link key={href} href={href} className={[textColorClass].join(" ")}>
+					<Link
+						key={href}
+						href={href}
+						className={[textColorClass].join(' ')}
+					>
 						{text}
 					</Link>
 				);

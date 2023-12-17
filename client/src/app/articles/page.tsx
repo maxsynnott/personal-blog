@@ -5,11 +5,11 @@ export default async function Page() {
 			headers: {
 				Authorization: `Bearer ${process.env.STRAPI_API_KEY}`,
 			},
-		}
+		},
 	);
 
 	if (!response.ok) {
-		throw new Error("Failed to fetch article");
+		throw new Error('Failed to fetch article');
 	}
 
 	const {
