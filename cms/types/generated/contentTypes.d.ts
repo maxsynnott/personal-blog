@@ -399,6 +399,7 @@ export interface ApiArticleArticle extends Schema.CollectionType {
 		title: Attribute.String;
 		content: Attribute.Blocks;
 		slug: Attribute.String & Attribute.Required & Attribute.Unique;
+		description: Attribute.String;
 		createdAt: Attribute.DateTime;
 		updatedAt: Attribute.DateTime;
 		publishedAt: Attribute.DateTime;
