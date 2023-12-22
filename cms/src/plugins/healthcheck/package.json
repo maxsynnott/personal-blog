@@ -1,0 +1,30 @@
+{
+	"name": "healthcheck",
+	"version": "0.0.0",
+	"description": "This is the description of the plugin.",
+	"license": "MIT",
+	"author": {
+		"name": "A Strapi developer"
+	},
+	"maintainers": [
+		{
+			"name": "A Strapi developer"
+		}
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.server.json",
+		"develop": "tsc -p tsconfig.server.json -w"
+	},
+	"dependencies": {},
+	"devDependencies": {},
+	"peerDependencies": {},
+	"engines": {
+		"node": ">=18.0.0 <=20.x.x",
+		"npm": ">=6.0.0"
+	},
+	"strapi": {
+		"name": "Healthcheck",
+		"description": "Adds a /healthcheck endpoint",
+		"kind": "plugin"
+	}
+}
