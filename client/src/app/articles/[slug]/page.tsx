@@ -1,56 +1,28 @@
+import { cmsClient } from '@/clients/cms';
 import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 
+const FALLBACK_CONTENT = [
+	{
+		type: 'paragraph',
+		children: [{ text: 'No content' }],
+	},
+];
+
 export default async function Page({ params }: { params: { slug: string } }) {
-	const response = await fetch(
-		`http://127.0.0.1:1337/api/articles?filters[slug][$eq]=${params.slug}`,
-		{
-			headers: {
-				Authorization: `Bearer ${process.env.STRAPI_API_KEY}`,
-			},
-		},
-	);
-
-	if (!response.ok) {
-		throw new Error('Failed to fetch article');
-	}
-
-	const {
-		data,
-	}: {
-		data: {
-			id: number;
-			attributes: { slug: string; title: string; content: any };
-		}[];
-	} = await response.json();
-
-	const article = data[0];
+	const { attributes } = await cmsClient.getArticleBySlug(params.slug);
 
 	return (
 		<div>
-			<h1>{article.attributes.title}</h1>
-			<BlocksRenderer content={article.attributes.content} />;
+			<h1>{attributes.title ?? 'No title'}</h1>
+			<BlocksRenderer content={attributes.content ?? FALLBACK_CONTENT} />
 		</div>
 	);
 }
 
 export async function generateStaticParams() {
-	const response = await fetch(
-		`http://127.0.0.1:1337/api/articles?fields[0]=slug`,
-		{
-			headers: {
-				Authorization: `Bearer ${process.env.STRAPI_API_KEY}`,
-			},
-		},
-	);
+	const { data: articleResponses } = await cmsClient.getArticles();
 
-	if (!response.ok) {
-		throw new Error('Failed to fetch article');
-	}
-
-	const { data }: { data: { id: number; attributes: { slug: string } }[] } =
-		await response.json();
-
-	return data.map((article) => ({
-		slug: article.attributes.slug,
+	return articleResponses.map(({ attributes }) => ({
+		slug: attributes.slug,
 	}));
 }
