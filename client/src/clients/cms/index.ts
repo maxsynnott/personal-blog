@@ -1,31 +1,39 @@
-import { cmsAxiosClient } from './cmsAxiosClient';
+import { cmsFetch } from './cmsFetch';
 import { ArticleListResponse } from './schemas/ArticleListResponse';
-import { ArticleResponse } from './schemas/ArticleResponse';
 import { cache } from 'react';
 
 const getArticles = cache(async () => {
-	const response = await cmsAxiosClient.get('/articles');
-	const data = ArticleListResponse.parse(response.data);
+	const tags = ['cms', 'articles'];
 
-	return data;
+	const response = await cmsFetch('/articles', {
+		next: { tags },
+	});
+	const articleListResponse = ArticleListResponse.parse(response);
+
+	return articleListResponse;
 });
 
 const getArticleBySlug = cache(async (slug: string) => {
-	const response = await cmsAxiosClient.get(`/articles`, {
-		params: {
-			filters: {
-				slug: {
-					$eq: slug,
-				},
-			},
-		},
-	});
-	if (response.data.data.length === 0) {
-		throw new Error(`No article found with slug ${slug}`);
-	}
-	const data = ArticleResponse.parse(response.data.data[0]);
+	const tags = ['cms', `article:${slug}`];
 
-	return data;
+	const response = await cmsFetch(
+		{
+			path: '/articles',
+			queryParams: { filters: { slug: { $eq: slug } } },
+		},
+		{
+			next: { tags },
+		}
+	);
+	const articleListResponse = ArticleListResponse.parse(response);
+	if (articleListResponse.data.length !== 1) {
+		throw new Error(
+			`Expected 1 article, got ${articleListResponse.data.length}`
+		);
+	}
+	const articleResponse = articleListResponse.data[0];
+
+	return articleResponse;
 });
 
 export const cmsClient = { getArticles, getArticleBySlug };

@@ -10,14 +10,15 @@
 	},
 	"dependencies": {
 		"@strapi/blocks-react-renderer": "^1.0.0-beta.3",
-		"axios": "^1.6.2",
 		"next": "14.0.4",
+		"qs": "^6.11.2",
 		"react": "^18",
 		"react-dom": "^18",
 		"zod": "^3.22.4"
 	},
 	"devDependencies": {
 		"@types/node": "^20",
+		"@types/qs": "^6.9.11",
 		"@types/react": "^18",
 		"@types/react-dom": "^18",
 		"autoprefixer": "^10.0.1",
