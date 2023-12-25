@@ -4,6 +4,10 @@ import { ArticleListResponse } from './schemas/ArticleListResponse';
 const CMS_BASE_URL =
 	process.env.STRAPI_API_BASE_URL ?? 'http://localhost:1337/api';
 
+const DEFAULT_HEADERS = {
+	authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+};
+
 type PathResponses = {
 	'/articles': ArticleListResponse;
 };
@@ -20,7 +24,7 @@ export const cmsFetch = async <Path extends PathType>(
 	options: RequestInit = {}
 ) => {
 	const headers = {
-		Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+		...DEFAULT_HEADERS,
 		...options.headers,
 	};
 
