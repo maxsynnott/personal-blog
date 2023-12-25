@@ -11,14 +11,15 @@ export async function POST(req: NextRequest) {
 		});
 	}
 
-	const { tag }: { tag?: string } = await req.json();
-	if (!tag) {
+	const { tags }: { tags?: string[] } = await req.json();
+	if (!tags) {
 		return NextResponse.json({
 			revalidated: false,
-			error: 'No tag provided',
+			error: 'No tags provided',
 		});
 	}
 
-	revalidateTag(tag);
-	return Response.json({ revalidated: true, tag });
+	tags.forEach((tag) => revalidateTag(tag));
+
+	return Response.json({ revalidated: true, tags });
 }

@@ -1,25 +1,31 @@
-import { SubscriberMap } from '@strapi/database/dist/lifecycles/types';
+import {
+	SubscriberMap,
+	SubscriberFn,
+} from '@strapi/database/dist/lifecycles/types';
 
-const isProduction = process.env.NODE_ENV === 'production';
+const invalidateClientCacheTags: SubscriberFn = async (event) => {
+	// * Result is only included on after events and therefore this check is required for the following type casting
+	if (!['afterCreate', 'afterUpdate'].includes(event.action)) return;
 
-const invalidateClientCmsCache = async () => {
-	if (isProduction) {
-		console.log('Invalidating client CMS cache');
+	if (event.model.singularName === 'article') {
+		const slug = (event as unknown as { result: { slug: string } }).result
+			.slug;
+
+		const tags = ['articles', `articles/${slug}`];
+
 		await fetch(`${process.env.CLIENT_API_BASE_URL}/revalidate`, {
 			method: 'POST',
 			headers: {
 				authorization: `Bearer ${process.env.REVALIDATE_API_TOKEN}`,
 			},
-			body: JSON.stringify({ tag: 'cms' }),
+			body: JSON.stringify({ tags }),
 		});
 	}
 };
 
 const subscriberMap: SubscriberMap = {
-	afterCreate: invalidateClientCmsCache,
-	afterCreateMany: invalidateClientCmsCache,
-	afterUpdate: invalidateClientCmsCache,
-	afterUpdateMany: invalidateClientCmsCache,
+	afterCreate: invalidateClientCacheTags,
+	afterUpdate: invalidateClientCacheTags,
 };
 
 module.exports = subscriberMap;

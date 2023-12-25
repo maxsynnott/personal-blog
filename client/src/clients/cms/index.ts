@@ -14,7 +14,7 @@ const getArticles = cache(async () => {
 });
 
 const getArticleBySlug = cache(async (slug: string) => {
-	const tags = ['cms', `article:${slug}`];
+	const tags = ['cms', `articles/${slug}`];
 
 	const response = await cmsFetch(
 		{
