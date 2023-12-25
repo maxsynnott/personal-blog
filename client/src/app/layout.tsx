@@ -2,6 +2,7 @@ import './globals.css';
 import { Metadata } from 'next';
 import { Jura } from 'next/font/google';
 import { Header } from '@/components/Header';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const juraFont = Jura({ subsets: ['latin'] });
 
@@ -20,6 +21,7 @@ export default function RootLayout({
 			<body className={juraFont.className}>
 				<Header />
 				{children}
+				<SpeedInsights />
 			</body>
 		</html>
 	);
