@@ -1,11 +1,12 @@
 import qs from 'qs';
 import { ArticleListResponse } from './schemas/ArticleListResponse';
+import { getEnvVar } from '@/helpers/env';
 
-const CMS_BASE_URL =
-	process.env.STRAPI_API_BASE_URL ?? 'http://localhost:1337/api';
+const CMS_API_BASE_URL = getEnvVar('STRAPI_API_BASE_URL');
+const STRAPI_API_TOKEN = getEnvVar('STRAPI_API_TOKEN');
 
 const DEFAULT_HEADERS = {
-	authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+	authorization: `Bearer ${STRAPI_API_TOKEN}`,
 };
 
 type PathResponses = {
@@ -28,7 +29,7 @@ export const cmsFetch = async <Path extends PathType>(
 		...options.headers,
 	};
 
-	let endpoint = CMS_BASE_URL;
+	let endpoint = CMS_API_BASE_URL;
 	if (typeof path === 'string') {
 		endpoint += path;
 	} else {

@@ -1,10 +1,13 @@
+import { getEnvVar } from '@/helpers/env';
 import { revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
+
+const REVALIDATE_API_TOKEN = getEnvVar('REVALIDATE_API_TOKEN');
 
 // TODO: Refactor to correctly return errors with appropriate status codes
 export async function POST(req: NextRequest) {
 	const token = req.headers.get('authorization') ?? {};
-	if (token !== `Bearer ${process.env.REVALIDATE_API_TOKEN}`) {
+	if (token !== `Bearer ${REVALIDATE_API_TOKEN}`) {
 		return NextResponse.json({
 			revalidated: false,
 			error: 'Invalid token',
