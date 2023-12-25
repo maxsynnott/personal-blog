@@ -10,6 +10,7 @@
 	},
 	"dependencies": {
 		"@strapi/blocks-react-renderer": "^1.0.0-beta.3",
+		"@vercel/analytics": "^1.1.1",
 		"@vercel/speed-insights": "^1.0.2",
 		"next": "14.0.4",
 		"qs": "^6.11.2",

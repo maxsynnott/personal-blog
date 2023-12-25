@@ -9,6 +9,7 @@
 	},
 	"scripts": {
 		"build": "strapi build",
+		"deploy": "docker build -t maxryansynnott/personal-blog-strapi:latest . && docker push maxryansynnott/personal-blog-strapi:latest",
 		"dev": "strapi develop",
 		"start": "strapi start",
 		"strapi": "strapi"
