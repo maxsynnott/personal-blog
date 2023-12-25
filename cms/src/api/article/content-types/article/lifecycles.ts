@@ -4,14 +4,9 @@ import {
 } from '@strapi/database/dist/lifecycles/types';
 
 const invalidateClientCacheTags: SubscriberFn = async (event) => {
-	// * Result is only included on after events and therefore this check is required for the following type casting
-	if (!['afterCreate', 'afterUpdate'].includes(event.action)) return;
-
 	if (event.model.singularName === 'article') {
-		const slug = (event as unknown as { result: { slug: string } }).result
-			.slug;
-
-		const tags = ['articles', `articles/${slug}`];
+		// In the future these tags can be dynamically generated based on the content for more fine-grained invalidation
+		const tags = ['cms'];
 
 		await fetch(`${process.env.CLIENT_API_BASE_URL}/revalidate`, {
 			method: 'POST',
