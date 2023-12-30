@@ -7,6 +7,10 @@ import { slateEditor } from '@payloadcms/richtext-slate';
 import { buildConfig } from 'payload/config';
 
 import Users from './collections/Users';
+import Posts from './collections/Posts';
+import { CollectionConfig } from 'payload/types';
+
+const collections: CollectionConfig[] = [Users, Posts];
 
 export default buildConfig({
 	admin: {
@@ -14,7 +18,7 @@ export default buildConfig({
 		bundler: webpackBundler(),
 	},
 	editor: slateEditor({}),
-	collections: [Users],
+	collections,
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
 	},

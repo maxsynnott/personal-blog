@@ -21,7 +21,12 @@ const start = async () => {
 
 	// Add your own express routes here
 
-	app.listen(3000);
+	const port = process.env.PORT ?? 8080;
+	app.listen(port, async () => {
+		if (process.env.NODE_ENV === 'development') {
+			console.log(`Listening on http://localhost:${port}`);
+		}
+	});
 };
 
 start();
