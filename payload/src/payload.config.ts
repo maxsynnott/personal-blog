@@ -9,6 +9,7 @@ import { buildConfig } from 'payload/config';
 import Users from './collections/Users';
 import Posts from './collections/Posts';
 import { CollectionConfig } from 'payload/types';
+import { seed } from './seed';
 
 const collections: CollectionConfig[] = [Users, Posts];
 
@@ -31,4 +32,9 @@ export default buildConfig({
 			connectionString: process.env.DATABASE_URI,
 		},
 	}),
+	onInit: async (payload) => {
+		if (process.env.PAYLOAD_SEED === 'true') {
+			await seed(payload);
+		}
+	},
 });
