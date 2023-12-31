@@ -1,5 +1,6 @@
 import { lexicalHTML } from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
+import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
 
 const Posts: CollectionConfig = {
 	slug: 'posts',
@@ -20,6 +21,10 @@ const Posts: CollectionConfig = {
 	],
 	access: {
 		read: () => true,
+	},
+	hooks: {
+		afterChange: [invalidateClientCacheHook],
+		afterDelete: [invalidateClientCacheHook],
 	},
 };
 
