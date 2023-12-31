@@ -1,9 +1,0 @@
-.tmp
-dist
-node_modules
-.editorconfig
-.env.example
-.gitignore
-.strapi-updater.json
-Dockerfile
-README.md
