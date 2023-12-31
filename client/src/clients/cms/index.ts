@@ -1,39 +1,44 @@
+import { PostDocumentListResponse } from '@/schemas/cms/PostDocumentListResponse';
 import { cmsFetch } from './cmsFetch';
-import { ArticleListResponse } from './schemas/ArticleListResponse';
-import { cache } from 'react';
 
-const getArticles = cache(async () => {
-	const tags = ['cms', 'articles'];
+const getPosts = async () => {
+	const tags = ['cms', 'posts'];
 
-	const response = await cmsFetch('/articles', {
+	const response = await cmsFetch('/posts', {
 		next: { tags },
 	});
-	const articleListResponse = ArticleListResponse.parse(response);
+	const postDocumentListResponse = PostDocumentListResponse.parse(response);
 
-	return articleListResponse;
-});
+	return postDocumentListResponse;
+};
 
-const getArticleBySlug = cache(async (slug: string) => {
-	const tags = ['cms', `articles/${slug}`];
+const getPostBySlug = async (slug: string) => {
+	const tags = ['cms', `posts/${slug}`];
 
 	const response = await cmsFetch(
 		{
-			path: '/articles',
-			queryParams: { filters: { slug: { $eq: slug } } },
+			path: '/posts',
+			queryParams: {
+				where: { slug: { equals: slug } },
+				limit: 1,
+			},
 		},
 		{
 			next: { tags },
 		}
 	);
-	const articleListResponse = ArticleListResponse.parse(response);
-	if (articleListResponse.data.length !== 1) {
+	const postDocumentListResponse = PostDocumentListResponse.parse(response);
+	if (postDocumentListResponse.docs.length !== 1) {
 		throw new Error(
-			`Expected 1 article, got ${articleListResponse.data.length}`
+			`Expected 1 post, got ${postDocumentListResponse.docs.length}`
 		);
 	}
-	const articleResponse = articleListResponse.data[0];
+	const postDocument = postDocumentListResponse.docs[0];
 
-	return articleResponse;
-});
+	return postDocument;
+};
 
-export const cmsClient = { getArticles, getArticleBySlug };
+export const cmsClient = {
+	getPosts,
+	getPostBySlug,
+};

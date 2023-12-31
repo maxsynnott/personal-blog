@@ -1,16 +1,13 @@
 import qs from 'qs';
-import { ArticleListResponse } from './schemas/ArticleListResponse';
 import { getEnvVar } from '@/helpers/env';
+import { PostDocumentListResponse } from '@/schemas/cms/PostDocumentListResponse';
 
-const CMS_API_BASE_URL = getEnvVar('STRAPI_API_BASE_URL');
-const STRAPI_API_TOKEN = getEnvVar('STRAPI_API_TOKEN');
+const CMS_API_BASE_URL = getEnvVar('PAYLOAD_API_BASE_URL');
 
-const DEFAULT_HEADERS = {
-	authorization: `Bearer ${STRAPI_API_TOKEN}`,
-};
+const DEFAULT_HEADERS = {};
 
 type PathResponses = {
-	'/articles': ArticleListResponse;
+	'/posts': PostDocumentListResponse;
 };
 
 type PathType = keyof PathResponses;

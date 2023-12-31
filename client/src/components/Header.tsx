@@ -14,8 +14,8 @@ const links: LinkDef[] = [
 		href: '/',
 	},
 	{
-		text: 'Articles',
-		href: '/articles',
+		text: 'Posts',
+		href: '/posts',
 	},
 ];
 
