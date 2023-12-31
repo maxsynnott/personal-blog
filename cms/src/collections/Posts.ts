@@ -8,7 +8,7 @@ const Posts: CollectionConfig = {
 		useAsTitle: 'title',
 	},
 	fields: [
-		{ name: 'slug', type: 'text', required: true },
+		{ name: 'slug', type: 'text', required: true, unique: true },
 		{
 			name: 'title',
 			type: 'text',
