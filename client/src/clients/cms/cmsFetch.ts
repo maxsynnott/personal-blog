@@ -17,15 +17,12 @@ type PathOptions<P extends PathType> = {
 	queryParams: Record<any, any>;
 };
 
+type CmsFetchOptions = Omit<RequestInit, 'body'> & { body?: Record<any, any> };
+
 export const cmsFetch = async <Path extends PathType>(
 	path: Path | PathOptions<Path>,
-	options: RequestInit = {}
+	options: CmsFetchOptions = {}
 ) => {
-	const headers = {
-		...DEFAULT_HEADERS,
-		...options.headers,
-	};
-
 	let endpoint = CMS_API_BASE_URL;
 	if (typeof path === 'string') {
 		endpoint += path;
@@ -34,7 +31,20 @@ export const cmsFetch = async <Path extends PathType>(
 		endpoint += `${path.path}?${queryParamsString}`;
 	}
 
-	const response = await fetch(endpoint, { ...options, headers });
+	const headers = {
+		...DEFAULT_HEADERS,
+		...options.headers,
+	};
+
+	const body = options.body ? JSON.stringify(options.body) : undefined;
+
+	const fetchOptions: RequestInit = {
+		...options,
+		headers,
+		body,
+	};
+
+	const response = await fetch(endpoint, fetchOptions);
 
 	if (!response.ok) {
 		throw new Error(`HTTP error! status: ${response.status}`);

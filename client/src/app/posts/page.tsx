@@ -1,8 +1,8 @@
-import { cmsClient } from '@/clients/cms';
+import { cms } from '@/clients/cms';
 import { PostListItem } from '@/components/PostListItem';
 
 export default async function Page() {
-	const { docs: posts } = await cmsClient.getPosts();
+	const { docs: posts } = await cms.posts.getMany();
 
 	return (
 		<div>
