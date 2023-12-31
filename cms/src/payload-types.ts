@@ -32,11 +32,22 @@ export interface Post {
   id: number;
   slug: string;
   title?: string | null;
-  body?:
-    | {
+  body?: {
+    root: {
+      children: {
+        type: string;
+        version: number;
         [k: string]: unknown;
-      }[]
-    | null;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      type: string;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  bodyHtml?: string | null;
   updatedAt: string;
   createdAt: string;
 }
