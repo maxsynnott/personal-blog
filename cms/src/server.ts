@@ -19,6 +19,10 @@ const start = async () => {
 		},
 	});
 
+	app.get('/healthcheck', (req, res) => {
+		res.status(200).send({ healthy: true });
+	});
+
 	// Add your own express routes here
 
 	const port = process.env.PORT ?? 8080;
