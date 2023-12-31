@@ -1,35 +1,40 @@
 import qs from 'qs';
 import { getEnvVar } from '@/helpers/env';
-import { PostDocumentListResponse } from '@/schemas/cms/PostDocumentListResponse';
+import { CollectionName } from '@/types/types';
 
 const CMS_API_BASE_URL = getEnvVar('PAYLOAD_API_BASE_URL');
 
 const DEFAULT_HEADERS = {};
 
-type PathResponses = {
-	'/posts': PostDocumentListResponse;
-};
-
-type PathType = keyof PathResponses;
-
-type PathOptions<P extends PathType> = {
-	path: P;
-	queryParams: Record<any, any>;
-};
+type Path = `/${CollectionName}`;
 
 type CmsFetchOptions = Omit<RequestInit, 'body'> & { body?: Record<any, any> };
 
-export const cmsFetch = async <Path extends PathType>(
-	path: Path | PathOptions<Path>,
+type BuildPathOptions = {
+	path: Path;
+	queryParams?: Record<any, any>;
+};
+
+const buildPath = ({ path, queryParams }: BuildPathOptions) => {
+	if (!queryParams) return path;
+
+	const queryParamsString = qs.stringify(queryParams, {
+		addQueryPrefix: true,
+	});
+	return `${path}${queryParamsString}`;
+};
+
+export const cmsFetch = async (
+	pathOrOptions: Path | BuildPathOptions,
 	options: CmsFetchOptions = {}
 ) => {
-	let endpoint = CMS_API_BASE_URL;
-	if (typeof path === 'string') {
-		endpoint += path;
-	} else {
-		const queryParamsString = qs.stringify(path.queryParams);
-		endpoint += `${path.path}?${queryParamsString}`;
-	}
+	const buildPathOptions =
+		typeof pathOrOptions === 'string'
+			? { path: pathOrOptions }
+			: pathOrOptions;
+
+	const path = buildPath(buildPathOptions);
+	const endpoint = CMS_API_BASE_URL + path;
 
 	const headers = {
 		...DEFAULT_HEADERS,
@@ -52,5 +57,5 @@ export const cmsFetch = async <Path extends PathType>(
 
 	const data = await response.json();
 
-	return data as PathResponses[Path];
+	return data;
 };

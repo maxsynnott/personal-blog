@@ -1,37 +1,39 @@
 import { PostDocumentListResponse } from '@/schemas/cms/PostDocumentListResponse';
 import { cmsFetch } from './cmsFetch';
+import { FindManyQueryParams } from '@/types/types';
 
-const getMany = async () => {
-	const tags = ['cms', 'posts'];
-
-	const response = await cmsFetch('/posts', {
-		next: { tags },
-	});
-	const postDocumentListResponse = PostDocumentListResponse.parse(response);
-
-	return postDocumentListResponse;
+type FindManyOptions = {
+	queryParams?: FindManyQueryParams<'posts'>;
+	tags?: string[];
 };
 
-const getBySlug = async (slug: string) => {
-	const tags = ['cms', `posts/${slug}`];
+const findMany = async (options: FindManyOptions = {}) => {
+	const tags = options.tags ?? ['cms', 'posts'];
 
 	const response = await cmsFetch(
-		{
-			path: '/posts',
-			queryParams: {
-				where: { slug: { equals: slug } },
-				limit: 1,
-			},
-		},
+		{ path: '/posts', queryParams: options.queryParams },
 		{
 			next: { tags },
 		}
 	);
 	const postDocumentListResponse = PostDocumentListResponse.parse(response);
-	if (postDocumentListResponse.docs.length !== 1) {
-		throw new Error(
-			`Expected 1 post, got ${postDocumentListResponse.docs.length}`
-		);
+
+	return postDocumentListResponse;
+};
+
+const findUniqueBySlug = async (slug: string) => {
+	const tags = ['cms', `posts/${slug}`];
+
+	const postDocumentListResponse = await findMany({
+		queryParams: {
+			where: { slug: { equals: slug } },
+			limit: '1',
+		},
+		tags,
+	});
+
+	if (postDocumentListResponse.docs.length === 0) {
+		throw new Error(`No post found with slug: ${slug}`);
 	}
 	const postDocument = postDocumentListResponse.docs[0];
 
@@ -39,6 +41,6 @@ const getBySlug = async (slug: string) => {
 };
 
 export const posts = {
-	getMany,
-	getBySlug,
+	findMany,
+	findUniqueBySlug,
 };

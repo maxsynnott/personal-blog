@@ -3,7 +3,7 @@ import { cms } from '@/clients/cms';
 const FALLBACK_CONTENT = '<p>No content</p>';
 
 export default async function Page({ params }: { params: { slug: string } }) {
-	const post = await cms.posts.getBySlug(params.slug);
+	const post = await cms.posts.findUniqueBySlug(params.slug);
 
 	return (
 		<div>
@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: { slug: string } }) {
 
 export async function generateStaticParams() {
 	// TODO: Implement pagination logic
-	const { docs: posts } = await cms.posts.getMany();
+	const { docs: posts } = await cms.posts.findMany();
 
 	return posts.map((post) => ({
 		slug: post.slug,

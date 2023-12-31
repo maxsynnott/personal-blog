@@ -2,7 +2,7 @@ import { cms } from '@/clients/cms';
 import { PostListItem } from '@/components/PostListItem';
 
 export default async function Page() {
-	const { docs: posts } = await cms.posts.getMany();
+	const { docs: posts } = await cms.posts.findMany();
 
 	return (
 		<div>
