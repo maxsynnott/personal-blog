@@ -1,3 +1,4 @@
+import { lexicalHTML } from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
 
 const Posts: CollectionConfig = {
@@ -15,7 +16,11 @@ const Posts: CollectionConfig = {
 			name: 'body',
 			type: 'richText',
 		},
+		lexicalHTML('body', { name: 'bodyHtml' }),
 	],
+	access: {
+		read: () => true,
+	},
 };
 
 export default Posts;

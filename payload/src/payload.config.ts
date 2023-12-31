@@ -3,13 +3,16 @@ import path from 'path';
 import { payloadCloud } from '@payloadcms/plugin-cloud';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { webpackBundler } from '@payloadcms/bundler-webpack';
-import { slateEditor } from '@payloadcms/richtext-slate';
 import { buildConfig } from 'payload/config';
 
 import Users from './collections/Users';
 import Posts from './collections/Posts';
 import { CollectionConfig } from 'payload/types';
 import { seed } from './seed';
+import {
+	HTMLConverterFeature,
+	lexicalEditor,
+} from '@payloadcms/richtext-lexical';
 
 const collections: CollectionConfig[] = [Users, Posts];
 
@@ -18,7 +21,12 @@ export default buildConfig({
 		user: Users.slug,
 		bundler: webpackBundler(),
 	},
-	editor: slateEditor({}),
+	editor: lexicalEditor({
+		features: ({ defaultFeatures }) => [
+			...defaultFeatures,
+			HTMLConverterFeature({}),
+		],
+	}),
 	collections,
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
