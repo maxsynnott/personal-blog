@@ -1,3 +1,4 @@
+import { GeneratedTypes, Payload } from 'payload';
 import { Endpoint, PayloadHandler, Plugin } from 'payload/config';
 
 type HealthcheckPluginOptions = Partial<
@@ -18,7 +19,7 @@ export const healthcheckPlugin = ({
 	if (!enabled) return (incomingConfig) => incomingConfig;
 
 	return (incomingConfig) => {
-		let config = { ...incomingConfig };
+		const config = { ...incomingConfig };
 
 		const healthcheckEndpoint: Endpoint = {
 			method,
