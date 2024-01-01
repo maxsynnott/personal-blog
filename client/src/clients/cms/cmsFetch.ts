@@ -1,5 +1,5 @@
 import qs from 'qs';
-import { getEnvVar } from '@/helpers/env';
+import { getEnvVar } from '@/utilities/getEnvVar';
 import { CollectionName } from '@/types/types';
 
 const CMS_API_BASE_URL = getEnvVar('PAYLOAD_API_BASE_URL');

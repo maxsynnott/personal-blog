@@ -1,4 +1,4 @@
-import { getEnvVar } from '@/helpers/env';
+import { getEnvVar } from '@/utilities/getEnvVar';
 import { revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 

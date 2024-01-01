@@ -13,6 +13,7 @@ import {
 	HTMLConverterFeature,
 	lexicalEditor,
 } from '@payloadcms/richtext-lexical';
+import { healthcheckPlugin } from './plugins/healthcheck';
 
 const collections: CollectionConfig[] = [Users, Posts];
 
@@ -34,7 +35,7 @@ export default buildConfig({
 	graphQL: {
 		schemaOutputFile: path.resolve(__dirname, 'generated-schema.graphql'),
 	},
-	plugins: [payloadCloud()],
+	plugins: [payloadCloud(), healthcheckPlugin()],
 	db: postgresAdapter({
 		pool: {
 			connectionString: process.env.DATABASE_URI,
