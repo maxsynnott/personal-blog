@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 type LinkDef = {
 	text: string;
 	href: string;
+	highlight?: (pathname: string, href: string) => boolean;
 };
 
 const links: LinkDef[] = [
@@ -16,6 +17,7 @@ const links: LinkDef[] = [
 	{
 		text: 'Posts',
 		href: '/posts',
+		highlight: (pathname, href) => pathname.startsWith(href),
 	},
 ];
 
@@ -24,8 +26,10 @@ export const Header = () => {
 
 	return (
 		<header className="flex justify-evenly py-2 border-b">
-			{links.map(({ text, href }) => {
-				const isActive = pathname === href;
+			{links.map(({ text, href, highlight }) => {
+				const isActive = highlight
+					? highlight(pathname, href)
+					: pathname === href;
 
 				const textColorClass = isActive
 					? 'text-blue-500'
