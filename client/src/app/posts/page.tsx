@@ -1,6 +1,7 @@
 import { cms } from '@/clients/cms';
-import { PostListItem } from '@/components/PostListItem';
+import { PostListItem } from '@/app/posts/components/PostListItem';
 
+// TODO: Implement pagination logic
 export default async function Page() {
 	const { docs: posts } = await cms.posts.findMany();
 
