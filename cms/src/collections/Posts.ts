@@ -1,4 +1,9 @@
-import { lexicalHTML } from '@payloadcms/richtext-lexical';
+import {
+	HTMLConverterFeature,
+	HeadingFeature,
+	lexicalEditor,
+	lexicalHTML,
+} from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
 import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
 
@@ -16,6 +21,18 @@ const Posts: CollectionConfig = {
 		{
 			name: 'body',
 			type: 'richText',
+			editor: lexicalEditor({
+				features: ({ defaultFeatures }) => {
+					return [
+						...defaultFeatures,
+						// Disabled h1
+						HeadingFeature({
+							enabledHeadingSizes: ['h2', 'h3', 'h4', 'h5', 'h6'],
+						}),
+						HTMLConverterFeature({}),
+					];
+				},
+			}),
 		},
 		lexicalHTML('body', { name: 'bodyHtml' }),
 	],

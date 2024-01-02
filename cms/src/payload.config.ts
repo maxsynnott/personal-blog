@@ -9,12 +9,8 @@ import Users from './collections/Users';
 import Posts from './collections/Posts';
 import { CollectionConfig } from 'payload/types';
 import { seed } from './seed';
-import {
-	HTMLConverterFeature,
-	lexicalEditor,
-} from '@payloadcms/richtext-lexical';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { healthcheckPlugin } from './plugins/healthcheck';
-
 const collections: CollectionConfig[] = [Users, Posts];
 
 export default buildConfig({
@@ -22,12 +18,7 @@ export default buildConfig({
 		user: Users.slug,
 		bundler: webpackBundler(),
 	},
-	editor: lexicalEditor({
-		features: ({ defaultFeatures }) => [
-			...defaultFeatures,
-			HTMLConverterFeature({}),
-		],
-	}),
+	editor: lexicalEditor({}),
 	collections,
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
