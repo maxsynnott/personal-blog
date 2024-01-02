@@ -1,8 +1,10 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 import path from 'path';
 
 import { payloadCloud } from '@payloadcms/plugin-cloud';
 import { postgresAdapter } from '@payloadcms/db-postgres';
-import { webpackBundler } from '@payloadcms/bundler-webpack';
 import { buildConfig } from 'payload/config';
 
 import Users from './collections/Users';
@@ -11,12 +13,52 @@ import { CollectionConfig } from 'payload/types';
 import { seed } from './seed';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { healthcheckPlugin } from './plugins/healthcheck';
+import { getPublicEnvVar } from './utilities/getPublicEnvVar';
+import { viteBundler } from '@payloadcms/bundler-vite';
+import { z } from 'zod';
+
 const collections: CollectionConfig[] = [Users, Posts];
 
 export default buildConfig({
 	admin: {
 		user: Users.slug,
-		bundler: webpackBundler(),
+		bundler: viteBundler(),
+		livePreview: {
+			url: ({ documentInfo, data }) => {
+				switch (documentInfo.slug) {
+					case 'posts':
+						const postSlug = z.string().parse(data.slug);
+						return `${getPublicEnvVar(
+							'PAYLOAD_PUBLIC_CLIENT_BASE_URL'
+						)}/posts/${postSlug}/live-preview`;
+					default:
+						throw new Error(
+							`Live preview not supported for ${documentInfo.slug}`
+						);
+				}
+			},
+			collections: ['posts'],
+			breakpoints: [
+				{
+					label: 'Mobile',
+					name: 'mobile',
+					width: 375,
+					height: 667,
+				},
+				{
+					label: 'Tablet',
+					name: 'tablet',
+					width: 768,
+					height: 1024,
+				},
+				{
+					label: 'Desktop',
+					name: 'desktop',
+					width: 1440,
+					height: 900,
+				},
+			],
+		},
 	},
 	editor: lexicalEditor({}),
 	collections,

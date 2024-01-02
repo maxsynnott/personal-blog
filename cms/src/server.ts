@@ -1,4 +1,6 @@
-require('dotenv').config();
+import dotenv from 'dotenv';
+dotenv.config();
+
 import { getEnvVar } from './utilities/getEnvVar';
 
 import express from 'express';

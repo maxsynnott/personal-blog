@@ -1,14 +1,16 @@
+import { RichText } from '@/components/RichText';
+import { SerializedLexicalEditorData } from '@/schemas/lexical/SerializedLexicalEditorData';
+
 type Props = {
-	html: string;
+	body: SerializedLexicalEditorData;
 };
 
-export const PostBody = ({ html }: Props) => {
+export const PostBody = ({ body }: Props) => {
 	return (
-		<div
+		<RichText
+			lexicalEditorData={body}
 			className="post-body-container lg:px-64 md:px-16 px-4"
-			dangerouslySetInnerHTML={{
-				__html: html,
-			}}
+			HtmlElementTagName="article"
 		/>
 	);
 };
