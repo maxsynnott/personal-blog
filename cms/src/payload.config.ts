@@ -79,4 +79,6 @@ export default buildConfig({
 			await seed(payload);
 		}
 	},
+	cors: [getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL')],
+	csrf: [getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL')],
 });
