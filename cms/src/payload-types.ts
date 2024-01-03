@@ -11,6 +11,7 @@ export interface Config {
     users: User;
     posts: Post;
     media: Media;
+    authors: Author;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
@@ -48,9 +49,18 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
+  author: number | Author;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+export interface Author {
+  id: number;
+  displayName: string;
+  owner: number | User;
+  avatar: number | Media;
+  updatedAt: string;
+  createdAt: string;
 }
 export interface Media {
   id: number;

@@ -28,6 +28,13 @@ const Posts: CollectionConfig = {
 				},
 			}),
 		},
+		{
+			name: 'author',
+			type: 'relationship',
+			relationTo: 'authors',
+			hasMany: false,
+			required: true,
+		},
 	],
 	access: {
 		read: ({ req }) => {

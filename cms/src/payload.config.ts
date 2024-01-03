@@ -16,6 +16,7 @@ import { getPublicEnvVar } from './utilities/getPublicEnvVar';
 import { viteBundler } from '@payloadcms/bundler-vite';
 import { z } from 'zod';
 import Media from './collections/Media';
+import Authors from './collections/Authors';
 
 export default buildConfig({
 	admin: {
@@ -59,7 +60,7 @@ export default buildConfig({
 		},
 	},
 	editor: lexicalEditor({}),
-	collections: [Users, Posts, Media],
+	collections: [Users, Posts, Media, Authors],
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
 		declare: false,
@@ -78,4 +79,12 @@ export default buildConfig({
 			await seed(payload);
 		}
 	},
+	cors: [
+		getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL'),
+		getPublicEnvVar('PAYLOAD_PUBLIC_SERVER_BASE_URL'),
+	],
+	csrf: [
+		getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL'),
+		getPublicEnvVar('PAYLOAD_PUBLIC_SERVER_BASE_URL'),
+	],
 });
