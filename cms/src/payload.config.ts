@@ -64,6 +64,7 @@ export default buildConfig({
 	collections,
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
+		declare: false,
 	},
 	graphQL: {
 		schemaOutputFile: path.resolve(__dirname, 'generated-schema.graphql'),
@@ -79,6 +80,4 @@ export default buildConfig({
 			await seed(payload);
 		}
 	},
-	cors: [getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL')],
-	csrf: [getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL')],
 });

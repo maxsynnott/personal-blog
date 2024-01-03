@@ -1,8 +1,28 @@
-import { cms } from '@/clients/cms';
 import { PostLivePreview } from './components/PostLivePreview';
+import { PostDocument } from '@/schemas/cms/PostDocument';
 
-export default async function Page({ params }: { params: { slug: string } }) {
-	const post = await cms.posts.findUniqueBySlug(params.slug);
+const dateString = new Date().toISOString();
+const INITIAL_POST_DOCUMENT: Omit<PostDocument, 'slug'> = {
+	id: -1,
+	body: null,
+	title: null,
+	createdAt: dateString,
+	updatedAt: dateString,
+};
 
-	return <PostLivePreview initialPostDocument={post} />;
+type Props = {
+	params: {
+		slug: string;
+	};
+};
+
+export default async function Page({ params }: Props) {
+	return (
+		<PostLivePreview
+			initialPostDocument={{
+				...INITIAL_POST_DOCUMENT,
+				slug: params.slug,
+			}}
+		/>
+	);
 }

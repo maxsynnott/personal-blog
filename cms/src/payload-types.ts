@@ -47,9 +47,9 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  bodyHtml?: string | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 export interface PayloadPreference {
   id: number;
@@ -76,9 +76,4 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
-}
-
-
-declare module 'payload' {
-  export interface GeneratedTypes extends Config {}
 }
