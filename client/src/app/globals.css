@@ -1,9 +1,0 @@
-/* I think this should be removed as it will interfere with rich text editor content */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-h1 {
-	font-size: larger;
-	font-weight: bolder;
-}

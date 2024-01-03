@@ -1,11 +1,12 @@
-import './globals.css';
+import '../styles/globals.scss';
 import { Metadata } from 'next';
-import { Jura } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
+import { cn } from '@/utilities/shadcn';
+import { Inter } from 'next/font/google';
 
-const juraFont = Jura({ subsets: ['latin'] });
+const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
 	title: 'My Blog',
@@ -19,7 +20,12 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body className={juraFont.className}>
+			<body
+				className={cn(
+					'min-h-screen bg-background font-sans antialiased',
+					interFont.variable
+				)}
+			>
 				<Header />
 				{children}
 

@@ -9,7 +9,7 @@ export const PostBody = ({ body }: Props) => {
 	return (
 		<RichText
 			lexicalEditorData={body}
-			className="post-body-container lg:px-64 md:px-16 px-4"
+			className="container lg:px-64 md:px-16 px-4"
 			HtmlElementTagName="article"
 		/>
 	);
