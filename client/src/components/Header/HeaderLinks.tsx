@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { FC } from 'react';
+import { styles } from './styles';
 
 type LinkDef = {
 	text: string;
@@ -9,7 +11,7 @@ type LinkDef = {
 	highlight?: (pathname: string, href: string) => boolean;
 };
 
-const links: LinkDef[] = [
+const linkDefs: LinkDef[] = [
 	{
 		text: 'Home',
 		href: '/',
@@ -21,30 +23,30 @@ const links: LinkDef[] = [
 	},
 ];
 
-export const Header = () => {
+type Props = {};
+
+export const HeaderLinks: FC<Props> = () => {
 	const pathname = usePathname();
 
 	return (
-		<header className="flex justify-evenly py-2 border-b">
-			{links.map(({ text, href, highlight }) => {
+		<nav className="flex items-center space-x-4 lg:space-x-6">
+			{linkDefs.map(({ text, href, highlight }) => {
 				const isActive = highlight
 					? highlight(pathname, href)
 					: pathname === href;
 
-				const textColorClass = isActive
-					? 'text-blue-500'
-					: 'text-black';
-
 				return (
 					<Link
+						className={styles.link({
+							state: isActive ? 'active' : 'inactive',
+						})}
 						key={href}
 						href={href}
-						className={[textColorClass].join(' ')}
 					>
 						{text}
 					</Link>
 				);
 			})}
-		</header>
+		</nav>
 	);
 };
