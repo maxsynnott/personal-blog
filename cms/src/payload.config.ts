@@ -9,15 +9,13 @@ import { buildConfig } from 'payload/config';
 
 import Users from './collections/Users';
 import Posts from './collections/Posts';
-import { CollectionConfig } from 'payload/types';
 import { seed } from './seed';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { healthcheckPlugin } from './plugins/healthcheck';
 import { getPublicEnvVar } from './utilities/getPublicEnvVar';
 import { viteBundler } from '@payloadcms/bundler-vite';
 import { z } from 'zod';
-
-const collections: CollectionConfig[] = [Users, Posts];
+import Media from './collections/Media';
 
 export default buildConfig({
 	admin: {
@@ -61,7 +59,7 @@ export default buildConfig({
 		},
 	},
 	editor: lexicalEditor({}),
-	collections,
+	collections: [Users, Posts, Media],
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
 		declare: false,

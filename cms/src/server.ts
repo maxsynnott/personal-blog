@@ -27,7 +27,7 @@ const start = async () => {
 
 	const port = process.env.PORT ?? 8080;
 	app.listen(port, async () => {
-		if (process.env.NODE_ENV === 'development') {
+		if (getEnvVar('NODE_ENV') === 'development') {
 			console.log(`Listening on http://localhost:${port}`);
 		}
 	});
