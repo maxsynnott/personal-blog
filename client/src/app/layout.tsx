@@ -1,10 +1,10 @@
-import '../styles/globals.scss';
+import './globals.scss';
 import { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
-import { cn } from '@/utilities/shadcn';
 import { Inter } from 'next/font/google';
+import { cx } from 'class-variance-authority';
 
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -20,12 +20,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body
-				className={cn(
-					'min-h-screen bg-background font-sans antialiased',
-					interFont.variable
-				)}
-			>
+			<body className={cx([interFont.className, 'text-primary'])}>
 				<Header />
 				{children}
 

@@ -11,19 +11,15 @@
 	"dependencies": {
 		"@atelier-disko/payload-lexical-react-renderer": "^1.0.0",
 		"@payloadcms/live-preview-react": "^0.2.0",
-		"@radix-ui/react-separator": "^1.0.3",
 		"@strapi/blocks-react-renderer": "^1.0.0-beta.3",
 		"@vercel/analytics": "^1.1.1",
 		"@vercel/speed-insights": "^1.0.2",
 		"class-variance-authority": "^0.7.0",
-		"clsx": "^2.1.0",
-		"lucide-react": "^0.303.0",
+		"flowbite": "^2.2.1",
 		"next": "14.0.4",
 		"qs": "^6.11.2",
 		"react": "^18",
 		"react-dom": "^18",
-		"tailwind-merge": "^2.2.0",
-		"tailwindcss-animate": "^1.0.7",
 		"zod": "^3.22.4"
 	},
 	"devDependencies": {
@@ -31,9 +27,9 @@
 		"@types/qs": "^6.9.11",
 		"@types/react": "^18",
 		"@types/react-dom": "^18",
-		"autoprefixer": "^10.0.1",
-		"postcss": "^8",
-		"tailwindcss": "^3.3.0",
+		"autoprefixer": "^10.4.16",
+		"postcss": "^8.4.33",
+		"tailwindcss": "^3.4.0",
 		"typescript": "^5"
 	}
 }

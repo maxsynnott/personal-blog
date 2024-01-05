@@ -71,26 +71,23 @@ export const seed = async (payload: Payload) => {
 
 	const { docs: posts } = await payload.find({
 		collection: 'posts',
-		where: {
-			slug: {
-				equals: 'post-1',
-			},
-		},
 		pagination: false,
 	});
-	if (posts.length === 0) {
-		const newPost = await payload.create({
-			collection: 'posts',
-			data: {
-				title: 'Post 1',
-				slug: 'post-1',
-				content: 'This is the first post!',
-				author: authors[0].id,
-				_status: 'published',
-			},
-			draft: false,
-		});
-		posts.push(newPost);
+
+	for (let i = 0; i < 10; i++) {
+		if (!posts.find((post) => post.slug === `post-${i}`)) {
+			const newPost = await payload.create({
+				collection: 'posts',
+				data: {
+					title: `Post ${i}`,
+					slug: `post-${i}`,
+					author: authors[0].id,
+					_status: 'published',
+				},
+				draft: false,
+			});
+			posts.push(newPost);
+		}
 	}
 
 	console.log('Database seeded!');

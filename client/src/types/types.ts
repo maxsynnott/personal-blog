@@ -42,3 +42,5 @@ export type FindManyQueryParams<CollectionName extends keyof Collections> =
 		limit?: string;
 		page?: string;
 	};
+
+export type DefaultComponentProps = { className?: string | string[] };
