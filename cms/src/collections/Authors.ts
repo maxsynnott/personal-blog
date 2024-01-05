@@ -27,8 +27,6 @@ const Authors: CollectionConfig = {
 	access: {
 		// TODO: This should probably be tightened
 		read: () => true,
-		create: () => true,
-		delete: () => true,
 	},
 };
 
