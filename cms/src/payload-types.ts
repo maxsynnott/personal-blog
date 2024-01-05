@@ -58,7 +58,7 @@ export interface Author {
   id: number;
   displayName: string;
   owner: number | User;
-  avatar: number | Media;
+  avatar?: number | Media | null;
   updatedAt: string;
   createdAt: string;
 }

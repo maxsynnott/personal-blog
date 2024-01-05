@@ -22,7 +22,6 @@ const Authors: CollectionConfig = {
 			name: 'avatar',
 			type: 'upload',
 			relationTo: 'media',
-			required: true,
 		},
 	],
 	access: {
