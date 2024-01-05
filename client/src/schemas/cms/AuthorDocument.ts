@@ -6,7 +6,7 @@ export const AuthorDocument = z.object({
 	id: z.number(),
 	displayName: z.string(),
 	owner: z.union([z.number(), UserDocument]),
-	avatar: z.union([z.number(), MediaDocument]).nullable(),
+	avatar: z.union([z.number(), MediaDocument]).optional(),
 	updatedAt: z.string().datetime(),
 	createdAt: z.string().datetime(),
 });
