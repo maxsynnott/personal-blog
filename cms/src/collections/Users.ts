@@ -1,10 +1,19 @@
 import { CollectionConfig } from 'payload/types';
-import { requireAuthenticated } from '../middleware/requireAuthenticated';
+import type { Strategy } from 'passport';
+import { Auth0Strategy } from '../strategies/Auth0Strategy';
+import { defaultAccess } from '../access/defaultAccess';
 
 const Users: CollectionConfig = {
 	slug: 'users',
 	auth: {
 		disableLocalStrategy: true,
+		strategies: [
+			{
+				name: 'auth0',
+				strategy: (payload) =>
+					new Auth0Strategy(payload) as unknown as Strategy,
+			},
+		],
 	},
 	admin: {
 		useAsTitle: 'email',
@@ -59,13 +68,13 @@ const Users: CollectionConfig = {
 			method: 'get',
 			path: '/current',
 			handler: [
-				requireAuthenticated,
 				async (req, res) => {
 					res.json(req.user);
 				},
 			],
 		},
 	],
+	access: defaultAccess,
 };
 
 export default Users;

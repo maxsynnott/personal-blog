@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload/types';
+import { defaultAccess } from '../access/defaultAccess';
 
 const Authors: CollectionConfig = {
 	slug: 'authors',
@@ -25,6 +26,7 @@ const Authors: CollectionConfig = {
 		},
 	],
 	access: {
+		...defaultAccess,
 		// TODO: This should probably be tightened
 		read: () => true,
 	},

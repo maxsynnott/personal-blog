@@ -1,6 +1,8 @@
 import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
 import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
+import { defaultAccess } from '../access/defaultAccess';
+import { isAdmin } from '../access/isAdmin';
 
 const Posts: CollectionConfig = {
 	slug: 'posts',
@@ -37,10 +39,9 @@ const Posts: CollectionConfig = {
 		},
 	],
 	access: {
-		read: ({ req }) => {
-			// If there is a user logged in,
-			// let them retrieve all documents
-			if (req.user) return true;
+		...defaultAccess,
+		read: (args) => {
+			if (isAdmin(args)) return true;
 
 			// If there is no user,
 			// restrict the documents that are returned

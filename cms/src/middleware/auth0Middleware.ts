@@ -6,15 +6,17 @@ import * as jose from 'jose';
 
 export const auth0Middleware = auth({
 	authRequired: false,
-	baseURL: `${getEnvVar('PAYLOAD_PUBLIC_SERVER_BASE_URL')}/api`,
+	idpLogout: true,
+	auth0Logout: true,
+	baseURL: `${getEnvVar('PAYLOAD_PUBLIC_SERVER_BASE_URL')}`,
 	clientID: getEnvVar('OIDC_CLIENT_ID'),
 	clientSecret: getEnvVar('OIDC_CLIENT_SECRET'),
 	issuerBaseURL: getEnvVar('OIDC_ISSUER_BASE_URL'),
 	secret: getEnvVar('PAYLOAD_SECRET'),
 	routes: {
-		login: '/auth/init',
-		callback: '/auth/callback',
-		logout: '/auth/logout',
+		login: '/api/auth/init',
+		callback: '/api/auth/callback',
+		logout: '/api/auth/logout',
 	},
 	session: {
 		name: 'payload-token',

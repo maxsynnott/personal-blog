@@ -19,7 +19,5 @@ export const populateReqUser: PayloadHandler = async (req, res, next) => {
 		limit: 1,
 	});
 
-	req.user = user;
-
-	return next();
+	req.logIn(user, next);
 };

@@ -17,13 +17,13 @@ import { viteBundler } from '@payloadcms/bundler-vite';
 import { z } from 'zod';
 import Media from './collections/Media';
 import Authors from './collections/Authors';
-import { getEnvVar } from './utilities/getEnvVar';
-import cookieParser from 'cookie-parser';
-import { auth0Middleware } from './middleware/auth0Middleware';
-import { populateReqUser } from './middleware/populateReqUser';
+import { LoginLink } from './components/LoginLink';
 
 export default buildConfig({
 	admin: {
+		components: {
+			afterLogin: [LoginLink],
+		},
 		user: Users.slug,
 		bundler: viteBundler(),
 		livePreview: {
@@ -92,10 +92,7 @@ export default buildConfig({
 		getPublicEnvVar('PAYLOAD_PUBLIC_SERVER_BASE_URL'),
 	],
 	express: {
-		preMiddleware: [
-			cookieParser(getEnvVar('PAYLOAD_SECRET')),
-			auth0Middleware,
-			populateReqUser,
-		],
+		preMiddleware: [],
+		postMiddleware: [],
 	},
 });
