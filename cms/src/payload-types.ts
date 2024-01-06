@@ -19,16 +19,12 @@ export interface Config {
 }
 export interface User {
   id: number;
+  email: string;
+  displayName: string;
+  sub: string;
+  roles: ('admin' | 'user')[];
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  password: string | null;
 }
 export interface Post {
   id: number;

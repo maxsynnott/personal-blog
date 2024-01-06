@@ -24,13 +24,17 @@
 		"@payloadcms/richtext-lexical": "^0.5.0",
 		"@payloadcms/richtext-slate": "^1.0.0",
 		"axios": "^1.6.3",
+		"cookie-parser": "^1.4.6",
 		"cross-env": "^7.0.3",
 		"dotenv": "^8.2.0",
 		"express": "^4.17.1",
+		"express-openid-connect": "^2.17.1",
+		"jose": "^5.2.0",
 		"payload": "^2.0.0",
 		"zod": "^3.22.4"
 	},
 	"devDependencies": {
+		"@types/cookie-parser": "^1.4.6",
 		"@types/express": "^4.17.9",
 		"copyfiles": "^2.4.1",
 		"nodemon": "^2.0.6",

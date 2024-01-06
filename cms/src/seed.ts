@@ -22,7 +22,6 @@ export const seed = async (payload: Payload) => {
 			collection: 'users',
 			data: {
 				email: ADMIN_EMAIL,
-				password: 'password',
 			},
 		});
 		users.push(newUser);
