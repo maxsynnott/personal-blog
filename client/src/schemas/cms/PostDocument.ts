@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { SerializedLexicalEditorData } from '../lexical/SerializedLexicalEditorData';
-import { AuthorDocument } from './AuthorDocument';
+import { UserDocument } from './UserDocument';
 
 export const PostDocument = z.object({
 	id: z.number(),
@@ -9,7 +9,7 @@ export const PostDocument = z.object({
 	body: SerializedLexicalEditorData.nullable(),
 	createdAt: z.string().datetime(),
 	updatedAt: z.string().datetime(),
-	author: z.union([z.number(), AuthorDocument]),
+	author: z.union([z.number(), UserDocument]),
 });
 
 export type PostDocument = z.infer<typeof PostDocument>;

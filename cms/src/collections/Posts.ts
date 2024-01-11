@@ -1,8 +1,6 @@
 import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
 import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
-import { defaultAccess } from '../access/defaultAccess';
-import { isAdmin } from '../access/isAdmin';
 
 const Posts: CollectionConfig = {
 	slug: 'posts',
@@ -33,15 +31,14 @@ const Posts: CollectionConfig = {
 		{
 			name: 'author',
 			type: 'relationship',
-			relationTo: 'authors',
+			relationTo: 'users',
 			hasMany: false,
 			required: true,
 		},
 	],
 	access: {
-		...defaultAccess,
 		read: (args) => {
-			if (isAdmin(args)) return true;
+			if (args.req.user) return true;
 
 			// If there is no user,
 			// restrict the documents that are returned

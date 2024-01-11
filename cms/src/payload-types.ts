@@ -11,7 +11,6 @@ export interface Config {
     users: User;
     posts: Post;
     media: Media;
-    authors: Author;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
@@ -19,44 +18,18 @@ export interface Config {
 }
 export interface User {
   id: number;
-  email: string;
-  displayName: string;
-  sub: string;
-  roles: ('admin' | 'user')[];
-  updatedAt: string;
-  createdAt: string;
-}
-export interface Post {
-  id: number;
-  slug: string;
-  title?: string | null;
-  body?: {
-    root: {
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      type: string;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  author: number | Author;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-export interface Author {
-  id: number;
-  displayName: string;
-  owner: number | User;
   avatar?: number | Media | null;
+  displayName: string;
   updatedAt: string;
   createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  password: string | null;
 }
 export interface Media {
   id: number;
@@ -79,6 +52,30 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+export interface Post {
+  id: number;
+  slug: string;
+  title?: string | null;
+  body?: {
+    root: {
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      type: string;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  author: number | User;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 export interface PayloadPreference {
   id: number;

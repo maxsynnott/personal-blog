@@ -5,16 +5,10 @@ import { getEnvVar } from './utilities/getEnvVar';
 
 import express from 'express';
 import payload from 'payload';
-import cookieParser from 'cookie-parser';
-import { auth0Middleware } from './middleware/auth0Middleware';
-import { populateReqUser } from './middleware/populateReqUser';
 
 const app = express();
 
 const start = async () => {
-	app.use(cookieParser(getEnvVar('PAYLOAD_SECRET')));
-	app.use(auth0Middleware);
-
 	// Initialize Payload
 	await payload.init({
 		secret: getEnvVar('PAYLOAD_SECRET'),
@@ -23,10 +17,6 @@ const start = async () => {
 			payload.logger.info(`Payload Admin URL: ${payload.getAdminURL()}`);
 		},
 	});
-
-	app.use(payload.authenticate);
-	// @ts-ignore
-	app.use(populateReqUser);
 
 	// Add your own express routes here
 

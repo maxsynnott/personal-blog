@@ -1,5 +1,4 @@
 import { CollectionConfig } from 'payload/types';
-import { defaultAccess } from '../access/defaultAccess';
 
 // TODO: This should be refactored to use an upload adapter
 
@@ -31,7 +30,6 @@ const Media: CollectionConfig = {
 		adminThumbnail: 'thumbnail',
 	},
 	access: {
-		...defaultAccess,
 		// TODO: This should probably be tightened
 		read: () => true,
 	},

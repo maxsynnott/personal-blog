@@ -3,69 +3,56 @@
 import { Payload } from 'payload';
 import path from 'path';
 
-const ADMIN_EMAIL = 'admin@example.com';
+const USER_EMAIL = 'admin@example.com';
+const DEFAULT_USER = {
+	email: USER_EMAIL,
+	displayName: 'Admin',
+	password: 'password',
+};
 
 export const seed = async (payload: Payload) => {
 	console.log('Seeding database...');
 
-	const { docs: users } = await payload.find({
-		collection: 'users',
-		where: {
-			email: {
-				equals: ADMIN_EMAIL,
-			},
-		},
-		pagination: false,
-	});
-	if (users.length === 0) {
-		const newUser = await payload.create({
-			collection: 'users',
-			data: {
-				email: ADMIN_EMAIL,
-			},
-		});
-		users.push(newUser);
-	}
-
-	const { docs: media } = await payload.find({
+	let {
+		docs: [avatarMedia],
+	} = await payload.find({
 		collection: 'media',
 		where: {
 			filename: {
-				equals: 'example-avatar.jpg',
+				contains: 'example-avatar.jpg',
 			},
 		},
 		pagination: false,
 	});
-	if (media.length === 0) {
-		const newMedia = await payload.create({
+	if (!avatarMedia) {
+		avatarMedia = await payload.create({
 			collection: 'media',
 			data: {
 				alt: 'doggo',
 			},
 			filePath: path.resolve(__dirname, '../example-avatar.jpg'),
 		});
-		media.push(newMedia);
 	}
 
-	const { docs: authors } = await payload.find({
-		collection: 'authors',
+	let {
+		docs: [user],
+	} = await payload.find({
+		collection: 'users',
 		where: {
-			displayName: {
-				equals: 'Doggo',
+			email: {
+				equals: USER_EMAIL,
 			},
 		},
-		pagination: false,
+		limit: 1,
 	});
-	if (authors.length === 0) {
-		const newAuthor = await payload.create({
-			collection: 'authors',
+	if (!user) {
+		user = await payload.create({
+			collection: 'users',
 			data: {
-				displayName: 'Doggo',
-				owner: users[0].id,
-				avatar: media[0].id,
+				...DEFAULT_USER,
+				avatar: avatarMedia.id,
 			},
 		});
-		authors.push(newAuthor);
 	}
 
 	const { docs: posts } = await payload.find({
@@ -80,7 +67,7 @@ export const seed = async (payload: Payload) => {
 				data: {
 					title: `Post ${i}`,
 					slug: `post-${i}`,
-					author: authors[0].id,
+					author: user.id,
 					_status: 'published',
 				},
 				draft: false,

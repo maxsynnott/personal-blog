@@ -1,12 +1,13 @@
 import { z } from 'zod';
+import { MediaDocument } from './MediaDocument';
 
 export const UserDocument = z.object({
 	id: z.number(),
 	updatedAt: z.string().datetime(),
 	createdAt: z.string().datetime(),
-	email: z.string(),
 	loginAttempts: z.number().nullable(),
-	lockUntil: z.string().nullable(),
+	displayName: z.string(),
+	avatar: z.union([z.number(), MediaDocument]),
 });
 
 export type UserDocument = z.infer<typeof UserDocument>;
