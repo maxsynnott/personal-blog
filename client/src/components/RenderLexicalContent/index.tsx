@@ -11,7 +11,7 @@ type Props = {
 	className?: string;
 };
 
-export const RichText = ({
+export const RenderLexicalContent = ({
 	lexicalEditorData,
 	HtmlElementTagName = 'div',
 	className,
