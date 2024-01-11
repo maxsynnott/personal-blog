@@ -129,12 +129,6 @@ export const Header = () => {
 						/>
 					</svg>
 				</button>
-
-				<Input
-					className={cx(['hidden', 'md:block'])}
-					type="search"
-					placeholder="Search..."
-				/>
 			</div>
 
 			{isMobileMenuOpen && (
@@ -150,12 +144,6 @@ export const Header = () => {
 						'border-b',
 					])}
 				>
-					<Input
-						className={cx(['block', 'md:hidden', 'mb-2'])}
-						type="search"
-						placeholder="Search..."
-					/>
-
 					{linkDefs.map(({ href, text, highlight }) => {
 						const isActive = highlight
 							? highlight(pathname, href)
@@ -172,6 +160,7 @@ export const Header = () => {
 
 						return (
 							<Link
+								key={href}
 								href={href}
 								className={style({
 									state: isActive ? 'active' : 'inactive',
