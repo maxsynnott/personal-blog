@@ -3,7 +3,6 @@ dotenv.config();
 
 import path from 'path';
 
-import { payloadCloud } from '@payloadcms/plugin-cloud';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { buildConfig } from 'payload/config';
 
@@ -72,7 +71,7 @@ export default buildConfig({
 	graphQL: {
 		schemaOutputFile: path.resolve(__dirname, 'generated-schema.graphql'),
 	},
-	plugins: [payloadCloud(), healthcheckPlugin()],
+	plugins: [healthcheckPlugin()],
 	db: postgresAdapter({
 		pool: {
 			connectionString: process.env.DATABASE_URI,
@@ -95,4 +94,18 @@ export default buildConfig({
 		preMiddleware: [],
 		postMiddleware: [],
 	},
+	endpoints: [
+		{
+			method: 'get',
+			path: '/',
+			handler: (req, res) => {
+				const redirectUri = req.user?.roles?.includes('admin')
+					? '/admin'
+					: getPublicEnvVar('PAYLOAD_PUBLIC_CLIENT_BASE_URL');
+
+				res.redirect(redirectUri);
+			},
+			root: true,
+		},
+	],
 });

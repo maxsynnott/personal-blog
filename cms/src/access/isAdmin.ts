@@ -1,5 +1,5 @@
-import { Access } from 'payload/config';
+import { AccessArgs } from 'payload/config';
 
-export const isAdmin: Access = ({ req }) => {
+export const isAdmin = ({ req }: AccessArgs) => {
 	return Boolean(req.user?.roles?.includes('admin'));
 };

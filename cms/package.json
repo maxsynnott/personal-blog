@@ -18,11 +18,8 @@
 	},
 	"dependencies": {
 		"@payloadcms/bundler-vite": "^0.1.5",
-		"@payloadcms/bundler-webpack": "^1.0.0",
 		"@payloadcms/db-postgres": "^0.x",
-		"@payloadcms/plugin-cloud": "^2.0.0",
 		"@payloadcms/richtext-lexical": "^0.5.0",
-		"@payloadcms/richtext-slate": "^1.0.0",
 		"axios": "^1.6.3",
 		"cookie-parser": "^1.4.6",
 		"cross-env": "^7.0.3",
@@ -31,7 +28,7 @@
 		"express-openid-connect": "^2.17.1",
 		"jose": "^5.2.0",
 		"passport": "^0.7.0",
-		"payload": "^2.0.0",
+		"payload": "^2.7.0",
 		"zod": "^3.22.4"
 	},
 	"devDependencies": {

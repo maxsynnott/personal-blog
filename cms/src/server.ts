@@ -11,11 +11,6 @@ import { populateReqUser } from './middleware/populateReqUser';
 
 const app = express();
 
-// Redirect root to Admin panel
-app.get('/', (_, res) => {
-	res.redirect('/admin');
-});
-
 const start = async () => {
 	app.use(cookieParser(getEnvVar('PAYLOAD_SECRET')));
 	app.use(auth0Middleware);
@@ -30,6 +25,7 @@ const start = async () => {
 	});
 
 	app.use(payload.authenticate);
+	// @ts-ignore
 	app.use(populateReqUser);
 
 	// Add your own express routes here

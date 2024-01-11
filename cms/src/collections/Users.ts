@@ -2,6 +2,7 @@ import { CollectionConfig } from 'payload/types';
 import type { Strategy } from 'passport';
 import { Auth0Strategy } from '../strategies/Auth0Strategy';
 import { defaultAccess } from '../access/defaultAccess';
+import { isAdmin } from '../access/isAdmin';
 
 const Users: CollectionConfig = {
 	slug: 'users',
@@ -74,7 +75,20 @@ const Users: CollectionConfig = {
 			],
 		},
 	],
-	access: defaultAccess,
+	access: {
+		...defaultAccess,
+		read: (args) => {
+			const user = args.req.user;
+			if (!user) return false;
+
+			return {
+				id: {
+					equals: user.id,
+				},
+			};
+		},
+		admin: isAdmin,
+	},
 };
 
 export default Users;
