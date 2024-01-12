@@ -22,6 +22,7 @@ export default function RootLayout({
 		<html lang="en">
 			<body className={cx([interFont.className, 'text-primary'])}>
 				<Header />
+
 				{children}
 
 				<SpeedInsights />

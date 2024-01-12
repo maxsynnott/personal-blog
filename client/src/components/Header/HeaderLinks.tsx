@@ -1,31 +1,17 @@
 'use client';
 
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 import { cva, cx } from 'class-variance-authority';
-import { usePathname } from 'next/navigation';
 import { HeaderLinkDef } from './types';
-import { HEADER_LINK_IS_ACTIVE_FUNCTIONS } from './constants';
 import Link from 'next/link';
+import { useHeaderContext } from './HeaderContextProvider';
 
 type Props = {
 	links: HeaderLinkDef[];
 };
 
 export const HeaderLinks: FC<Props> = ({ links }) => {
-	const pathname = usePathname();
-	const [activeHref, setActiveHref] = useState<string | null>(null);
-
-	useEffect(() => {
-		for (const link of links) {
-			const isActiveFunction =
-				HEADER_LINK_IS_ACTIVE_FUNCTIONS[link.isActiveFunctionKey];
-			const isActive = isActiveFunction(pathname, link.href);
-			if (isActive) {
-				setActiveHref(link.href);
-				break;
-			}
-		}
-	}, [links, pathname, setActiveHref]);
+	const { activeHref } = useHeaderContext();
 
 	return (
 		<ul className={cx(['hidden', 'md:flex', 'space-x-6'])}>

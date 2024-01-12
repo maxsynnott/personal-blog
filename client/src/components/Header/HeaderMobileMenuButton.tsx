@@ -1,11 +1,14 @@
+'use client';
+
 import { cx } from 'class-variance-authority';
 import { FC } from 'react';
+import { useHeaderContext } from './HeaderContextProvider';
 
-type Props = {
-	toggleMobileMenu: () => void;
-};
+type Props = {};
 
-export const HeaderMobileMenuButton: FC<Props> = ({ toggleMobileMenu }) => {
+export const HeaderMobileMenuButton: FC<Props> = () => {
+	const { toggleMobileMenuIsOpen } = useHeaderContext();
+
 	return (
 		<button
 			type="button"
@@ -25,7 +28,7 @@ export const HeaderMobileMenuButton: FC<Props> = ({ toggleMobileMenu }) => {
 				'focus:ring-2',
 				'focus:ring-gray-200',
 			])}
-			onClick={toggleMobileMenu}
+			onClick={toggleMobileMenuIsOpen}
 		>
 			{/* Hamburger menu svg */}
 			<svg

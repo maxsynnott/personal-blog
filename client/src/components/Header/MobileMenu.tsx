@@ -1,32 +1,24 @@
 'use client';
 
-import { FC, useEffect, useState } from 'react';
+import { FC, useCallback } from 'react';
 import { HeaderLinkDef } from './types';
 import { cva, cx } from 'class-variance-authority';
-import { usePathname } from 'next/navigation';
-import { HEADER_LINK_IS_ACTIVE_FUNCTIONS } from './constants';
 import Link from 'next/link';
+import { useHeaderContext } from './HeaderContextProvider';
 
 type Props = {
 	links: HeaderLinkDef[];
-	closeMobileMenu: () => void;
 };
 
-export const MobileMenu: FC<Props> = ({ links, closeMobileMenu }) => {
-	const pathname = usePathname();
-	const [activeHref, setActiveHref] = useState<string | null>(null);
+export const MobileMenu: FC<Props> = ({ links }) => {
+	const { mobileMenuIsOpen, setMobileMenuIsOpen, activeHref } =
+		useHeaderContext();
 
-	useEffect(() => {
-		for (const link of links) {
-			const isActiveFunction =
-				HEADER_LINK_IS_ACTIVE_FUNCTIONS[link.isActiveFunctionKey];
-			const isActive = isActiveFunction(pathname, link.href);
-			if (isActive) {
-				setActiveHref(link.href);
-				break;
-			}
-		}
-	}, [links, pathname, setActiveHref]);
+	const closeMobileMenu = useCallback(() => {
+		setMobileMenuIsOpen(false);
+	}, [setMobileMenuIsOpen]);
+
+	if (!mobileMenuIsOpen) return null;
 
 	return (
 		<div
