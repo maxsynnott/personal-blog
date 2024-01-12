@@ -18,7 +18,7 @@ const DEFAULT_BODY: SerializedLexicalEditorData = {
 
 export type PostProps = {
 	post: Pick<PostDocument, 'title' | 'body'> & {
-		author: PostAuthorProps['author'];
+		author: PostAuthorProps['user'];
 	};
 };
 
@@ -26,7 +26,7 @@ export const Post = ({ post }: PostProps) => {
 	return (
 		<div>
 			<PostTitle title={post.title ?? DEFAULT_TITLE} />
-			<PostAuthor author={post.author} />
+			<PostAuthor user={post.author} />
 			<PostBody body={post.body ?? DEFAULT_BODY} />
 		</div>
 	);

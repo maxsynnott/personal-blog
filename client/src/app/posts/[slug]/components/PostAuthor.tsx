@@ -1,13 +1,14 @@
-import { AuthorDocument } from '@/schemas/cms/AuthorDocument';
+import { PostDocument } from '@/schemas/cms/PostDocument';
+import { UserDocument } from '@/schemas/cms/UserDocument';
 
 export type PostAuthorProps = {
-	author: Pick<AuthorDocument, 'displayName'>;
+	user: Pick<UserDocument, 'displayName'>;
 };
 
-export const PostAuthor = ({ author }: PostAuthorProps) => {
+export const PostAuthor = ({ user }: PostAuthorProps) => {
 	return (
 		<div className="py-2 border-y-2">
-			<p className="text-center">Written by: {author.displayName}</p>
+			<p className="text-center">Written by: {user.displayName}</p>
 		</div>
 	);
 };

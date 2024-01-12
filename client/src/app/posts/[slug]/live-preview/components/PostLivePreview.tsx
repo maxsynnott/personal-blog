@@ -4,6 +4,7 @@ import { PostDocument } from '@/schemas/cms/PostDocument';
 import { useLivePreview } from '@payloadcms/live-preview-react';
 import { Post, PostProps } from '../../components/Post';
 import { getPublicEnvVar } from '@/utilities/getPublicEnvVar';
+import { PostAuthorProps } from '../../components/PostAuthor';
 
 type Props = {
 	initialPostDocument?: Partial<PostDocument>;
@@ -15,9 +16,9 @@ export const PostLivePreview = ({ initialPostDocument = {} }: Props) => {
 		serverURL: getPublicEnvVar('NEXT_PUBLIC_CMS_BASE_URL'),
 	});
 
-	let author: PostProps['post']['author'] = { displayName: 'No author' };
+	let authorUser: PostAuthorProps['user'] = { displayName: 'No author' };
 	if (post.author && typeof post.author !== 'number') {
-		author = post.author;
+		authorUser = post.author;
 	}
 
 	return (
@@ -25,7 +26,7 @@ export const PostLivePreview = ({ initialPostDocument = {} }: Props) => {
 			post={{
 				body: post.body ?? null,
 				title: post.title ?? null,
-				author,
+				author: authorUser,
 			}}
 		/>
 	);
