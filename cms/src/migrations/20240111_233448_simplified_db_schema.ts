@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres';
+import { sql } from 'drizzle-orm';
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 CREATE TABLE IF NOT EXISTS "users_rels" (
 	"id" serial PRIMARY KEY NOT NULL,
@@ -17,7 +17,7 @@ ALTER TABLE "posts_rels" DROP CONSTRAINT "posts_rels_authors_id_authors_id_fk";
 ALTER TABLE "_posts_v_rels" DROP CONSTRAINT "_posts_v_rels_authors_id_authors_id_fk";
 
 DROP TABLE "users_roles";
-DROP TABLE "authors";
+DROP TABLE "authors" CASCADE;
 DROP TABLE "authors_rels";
 DROP INDEX IF EXISTS "sub_idx";
 ALTER TABLE "users" ADD COLUMN "reset_password_token" varchar;
@@ -58,11 +58,10 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DO $$ BEGIN
  CREATE TYPE "enum_users_roles" AS ENUM('admin', 'user');
@@ -152,5 +151,4 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
