@@ -19,6 +19,7 @@
 		"@vercel/speed-insights": "^1.0.2",
 		"class-variance-authority": "^0.7.0",
 		"dayjs": "^1.11.10",
+		"just-omit": "^2.2.0",
 		"next": "14.0.4",
 		"qs": "^6.11.2",
 		"react": "^18",
