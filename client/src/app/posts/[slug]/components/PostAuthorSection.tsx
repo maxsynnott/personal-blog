@@ -16,6 +16,23 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 
 	const postHasBeenUpdated = post.updatedAt !== post.createdAt;
 
+	const tooltipContent = postHasBeenUpdated ? (
+		<div className={cx(['flex', 'space-x-3'])}>
+			<p className={cx(['font-medium'])}>
+				Last updated at:
+				<br />
+				Created at:
+			</p>
+			<p>
+				{formatDate(post.updatedAt, DateFormat.LONG_WITH_TIME)}
+				<br />
+				{formatDate(post.createdAt, DateFormat.LONG_WITH_TIME)}
+			</p>
+		</div>
+	) : (
+		<p>{formatDate(post.createdAt, DateFormat.LONG_WITH_TIME)}</p>
+	);
+
 	return (
 		<div className={cx(['flex', 'items-center', 'space-x-4'])}>
 			<PostAuthorAvatar author={post.author} />
@@ -26,35 +43,8 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 				</p>
 
 				<Tooltip
-					content={
-						postHasBeenUpdated ? (
-							<div className={cx(['flex', 'space-x-3'])}>
-								<p className={cx(['font-medium'])}>
-									Last updated at:
-									<br />
-									Created at:
-								</p>
-								<p>
-									{formatDate(
-										post.updatedAt,
-										DateFormat.LONG_WITH_TIME
-									)}
-									<br />
-									{formatDate(
-										post.createdAt,
-										DateFormat.LONG_WITH_TIME
-									)}
-								</p>
-							</div>
-						) : (
-							<p>
-								{formatDate(
-									post.createdAt,
-									DateFormat.LONG_WITH_TIME
-								)}
-							</p>
-						)
-					}
+					contentProps={{ side: 'right' }}
+					content={tooltipContent}
 					mobileSupport={true}
 				>
 					<p className={cx(['text-primary-light'])}>
