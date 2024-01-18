@@ -1,5 +1,6 @@
 import { CollectionConfig } from 'payload/types';
 import { isAuthenticated } from '../access/isAuthenticated';
+import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
 
 const Users: CollectionConfig = {
 	slug: 'users',
@@ -30,6 +31,10 @@ const Users: CollectionConfig = {
 	],
 	access: {
 		read: () => true,
+	},
+	hooks: {
+		afterChange: [invalidateClientCacheHook],
+		afterDelete: [invalidateClientCacheHook],
 	},
 };
 

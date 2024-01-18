@@ -1,4 +1,5 @@
 import { CollectionConfig } from 'payload/types';
+import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
 
 // TODO: This should be refactored to use an upload adapter
 
@@ -32,6 +33,10 @@ const Media: CollectionConfig = {
 	access: {
 		// TODO: This should probably be tightened
 		read: () => true,
+	},
+	hooks: {
+		afterChange: [invalidateClientCacheHook],
+		afterDelete: [invalidateClientCacheHook],
 	},
 };
 
