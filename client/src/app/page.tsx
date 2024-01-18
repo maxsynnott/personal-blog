@@ -1,4 +1,5 @@
 import { cx } from 'class-variance-authority';
+import { Metadata } from 'next';
 import Link from 'next/link';
 
 export default function Page() {

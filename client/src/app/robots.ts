@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
 	return {
 		rules: {
 			userAgent: '*',
-			disallow: '/',
+			allow: '/',
+			disallow: '/posts/*/live-preview',
 		},
 		sitemap: `${getPublicEnvVar(
 			'NEXT_PUBLIC_CLIENT_BASE_URL'

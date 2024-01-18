@@ -3,6 +3,10 @@ import { cx } from 'class-variance-authority';
 import * as Separator from '@/components/radix/SeparatorPrimitive';
 import { PostCard } from './components/PostCard';
 
+export const metadata: Metadata = {
+	title: 'All Posts',
+};
+
 // TODO: Implement pagination logic
 export default async function Page() {
 	const { docs: posts } = await cms.posts.findMany();
