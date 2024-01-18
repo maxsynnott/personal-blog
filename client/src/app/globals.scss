@@ -1,3 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+	scroll-snap-type: mandatory;
+}
+
+.post-body p {
+	margin-bottom: 1.5rem;
+}

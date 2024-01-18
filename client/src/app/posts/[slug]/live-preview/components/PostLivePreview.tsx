@@ -2,32 +2,23 @@
 
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { useLivePreview } from '@payloadcms/live-preview-react';
-import { Post, PostProps } from '../../components/Post';
 import { getPublicEnvVar } from '@/utilities/getPublicEnvVar';
-import { PostAuthorProps } from '../../components/PostAuthor';
+import { RenderPost } from '../../components/RenderPost';
 
 type Props = {
-	initialPostDocument?: Partial<PostDocument>;
+	initialPostDocument?: PostDocument;
 };
 
-export const PostLivePreview = ({ initialPostDocument = {} }: Props) => {
-	const { data: post } = useLivePreview<Partial<PostDocument>>({
+export const PostLivePreview = ({ initialPostDocument }: Props) => {
+	const { data: post } = useLivePreview({
 		initialData: initialPostDocument,
 		serverURL: getPublicEnvVar('NEXT_PUBLIC_CMS_BASE_URL'),
 	});
 
-	let authorUser: PostAuthorProps['user'] = { displayName: 'No author' };
-	if (post.author && typeof post.author !== 'number') {
-		authorUser = post.author;
+	const parseResult = PostDocument.omit({ id: true }).safeParse(post);
+	if (!parseResult.success) {
+		return null;
 	}
 
-	return (
-		<Post
-			post={{
-				body: post.body ?? null,
-				title: post.title ?? null,
-				author: authorUser,
-			}}
-		/>
-	);
+	return <RenderPost post={parseResult.data} />;
 };

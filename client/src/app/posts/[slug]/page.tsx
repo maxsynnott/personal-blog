@@ -1,14 +1,10 @@
 import { cms } from '@/clients/cms';
-import { Post } from './components/Post';
+import { RenderPost } from './components/RenderPost';
 
 export default async function Page({ params }: { params: { slug: string } }) {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
 
-	if (typeof post.author === 'number') {
-		throw new Error('Post author is a number');
-	}
-
-	return <Post post={{ ...post, author: post.author }} />;
+	return <RenderPost post={post} />;
 }
 
 export async function generateStaticParams() {

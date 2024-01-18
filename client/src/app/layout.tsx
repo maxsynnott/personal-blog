@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
 import { Inter } from 'next/font/google';
 import { cx } from 'class-variance-authority';
+import * as TooltipPrimitive from '@/components/radix/TooltipPrimitive';
 
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -21,9 +22,11 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={cx([interFont.className, 'text-primary'])}>
-				<Header />
+				<TooltipPrimitive.Provider>
+					<Header />
 
-				{children}
+					{children}
+				</TooltipPrimitive.Provider>
 
 				<SpeedInsights />
 				<Analytics />
