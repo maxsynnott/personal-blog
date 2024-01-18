@@ -4,12 +4,16 @@ import { FC } from 'react';
 import { PostAuthorSection } from './PostAuthorSection';
 import { PostTitle } from './PostTitle';
 import { PostDocument } from '@/schemas/cms/PostDocument';
+import { formatDate } from '@/utilities/formatDate';
+import * as Separator from '@/components/radix/SeparatorPrimitive';
 
 type Props = {
 	post: Omit<PostDocument, 'id'>;
 };
 
 export const RenderPost: FC<Props> = ({ post }) => {
+	const postHasBeenUpdated = post.updatedAt !== post.createdAt;
+
 	return (
 		<div
 			className={cx([
@@ -24,7 +28,18 @@ export const RenderPost: FC<Props> = ({ post }) => {
 				'pt-12',
 			])}
 		>
+			{postHasBeenUpdated && (
+				<p className={cx(['text-xs', 'text-primary-light'])}>
+					This post was last updated on{' '}
+					{formatDate(post.updatedAt, 'MMMM D, YYYY [at] h:mm A')}
+				</p>
+			)}
+
 			<PostAuthorSection post={post} />
+
+			<Separator.Root
+				className={cx(['h-px', 'w-full', 'bg-slate-200'])}
+			/>
 
 			<PostTitle title={post.title ?? 'Untitled'} />
 

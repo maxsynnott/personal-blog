@@ -7,5 +7,5 @@ export enum DateFormat {
 
 export const formatDate = (
 	dateString: string,
-	dateFormat: DateFormat = DateFormat.LONG
+	dateFormat: string | DateFormat = DateFormat.LONG
 ) => dayjs(dateString).format(dateFormat);
