@@ -78,11 +78,10 @@ export default buildConfig({
 		seoPlugin({
 			tabbedUI: true,
 			collections: ['posts'],
-			uploadsCollection: 'media',
 			generateTitle: ({ doc }) => {
 				// @ts-ignore
 				const title = z.string().parse(doc.title?.value);
-				return `Max Synnott - ${title}`;
+				return title;
 			},
 			generateDescription: ({ doc }) => {
 				// @ts-ignore

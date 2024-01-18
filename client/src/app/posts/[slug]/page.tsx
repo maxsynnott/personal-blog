@@ -1,7 +1,24 @@
 import { cms } from '@/clients/cms';
 import { RenderPost } from './components/RenderPost';
+import { Metadata } from 'next';
 
-export default async function Page({ params }: { params: { slug: string } }) {
+type Props = {
+	params: { slug: string };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const post = await cms.posts.findUniqueBySlug(params.slug);
+
+	const metadata: Metadata = post.meta;
+
+	if (typeof post.author !== 'number') {
+		metadata.creator = post.author.displayName;
+	}
+
+	return metadata;
+}
+
+export default async function Page({ params }: Props) {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
 
 	return <RenderPost post={post} />;

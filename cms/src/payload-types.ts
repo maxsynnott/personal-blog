@@ -82,7 +82,6 @@ export interface Post {
 export interface SeoMetadata {
   title: string;
   description: string;
-  image?: number | Media | null;
 }
 export interface PayloadPreference {
   id: number;

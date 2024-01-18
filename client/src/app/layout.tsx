@@ -10,8 +10,11 @@ import * as TooltipPrimitive from '@/components/radix/TooltipPrimitive';
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-	title: 'My Blog',
-	description: 'A Blog by Max Ryan Synnott',
+	applicationName: "Max Synnott's personal blog",
+	description: "Max Synnott's personal blog",
+	generator: 'Next.js',
+	publisher: 'Max Synnott',
+	title: { template: '%s | Max Synnott', default: 'Max Synnott' },
 };
 
 export default function RootLayout({
