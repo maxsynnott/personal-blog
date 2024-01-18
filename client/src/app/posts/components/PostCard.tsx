@@ -6,7 +6,10 @@ import Link from 'next/link';
 import { FC } from 'react';
 
 type Props = {
-	post: Pick<PostDocument, 'createdAt' | 'slug' | 'title' | 'author'>;
+	post: Pick<
+		PostDocument,
+		'createdAt' | 'slug' | 'title' | 'author' | 'description'
+	>;
 };
 
 export const PostCard: FC<Props> = ({ post }) => {
@@ -42,7 +45,7 @@ export const PostCard: FC<Props> = ({ post }) => {
 						'line-clamp-3',
 					])}
 				>
-					{'description goes here.'}
+					{post.description}
 				</p>
 			</Link>
 

@@ -1,6 +1,8 @@
-import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { CollectionConfig } from 'payload/types';
 import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
+import { LEXICAL_EDITOR_DEFAULT_CONFIG } from '../constants';
+import { User } from 'payload/auth';
 
 const Posts: CollectionConfig = {
 	slug: 'posts',
@@ -8,32 +10,31 @@ const Posts: CollectionConfig = {
 		useAsTitle: 'title',
 	},
 	fields: [
-		{ name: 'slug', type: 'text', required: true, unique: true },
-		{
-			name: 'title',
-			type: 'text',
-		},
-		{
-			name: 'body',
-			type: 'richText',
-			editor: lexicalEditor({
-				features: ({ defaultFeatures }) => {
-					return [
-						...defaultFeatures,
-						// Disabled h1
-						HeadingFeature({
-							enabledHeadingSizes: ['h2', 'h3', 'h4', 'h5', 'h6'],
-						}),
-					];
-				},
-			}),
-		},
 		{
 			name: 'author',
 			type: 'relationship',
 			relationTo: 'users',
 			hasMany: false,
 			required: true,
+			defaultValue: ({ user }: { user?: User }) => user?.id ?? null,
+		},
+		{ name: 'slug', type: 'text', required: true, unique: true },
+		{
+			name: 'title',
+			type: 'text',
+			required: true,
+			defaultValue: 'Default title',
+		},
+		{
+			name: 'description',
+			type: 'textarea',
+			required: true,
+			defaultValue: 'Default description',
+		},
+		{
+			name: 'body',
+			type: 'richText',
+			editor: lexicalEditor(LEXICAL_EDITOR_DEFAULT_CONFIG),
 		},
 	],
 	access: {

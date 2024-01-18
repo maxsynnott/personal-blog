@@ -2,12 +2,13 @@
 
 import { Payload } from 'payload';
 import path from 'path';
+import { Post } from './payload-types';
 
 const USER_EMAIL = 'admin@example.com';
 const DEFAULT_USER = {
-	email: USER_EMAIL,
-	displayName: 'Admin',
+	email: 'admin@example.com',
 	password: 'password',
+	displayName: 'Max Synnott',
 };
 
 export const seed = async (payload: Payload) => {
@@ -62,15 +63,24 @@ export const seed = async (payload: Payload) => {
 
 	for (let i = 0; i < 10; i++) {
 		if (!posts.find((post) => post.slug === `post-${i}`)) {
+			const title = `Post ${i}`;
+			const description = `Description ${i}`;
+
+			const data: Partial<Post> = {
+				title,
+				description,
+				slug: `post-${i}`,
+				author: user.id as number,
+				meta: {
+					title,
+					description,
+				},
+				_status: 'published',
+			};
+
 			const newPost = await payload.create({
 				collection: 'posts',
-				data: {
-					title: `Post ${i}`,
-					slug: `post-${i}`,
-					author: user.id,
-					_status: 'published',
-				},
-				draft: false,
+				data,
 			});
 			posts.push(newPost);
 		}

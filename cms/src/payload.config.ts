@@ -15,9 +15,19 @@ import { getPublicEnvVar } from './utilities/getPublicEnvVar';
 import { viteBundler } from '@payloadcms/bundler-vite';
 import { z } from 'zod';
 import Media from './collections/Media';
+import seoPlugin from '@payloadcms/plugin-seo';
+import { LEXICAL_EDITOR_DEFAULT_CONFIG } from './constants';
 
 export default buildConfig({
 	admin: {
+		autoLogin:
+			process.env.PAYLOAD_PUBLIC_ENABLE_AUTOLOGIN === 'true'
+				? {
+						email: 'admin@example.com',
+						password: 'password',
+						prefillOnly: true,
+				  }
+				: false,
 		user: Users.slug,
 		bundler: viteBundler(),
 		livePreview: {
@@ -57,13 +67,46 @@ export default buildConfig({
 			],
 		},
 	},
-	editor: lexicalEditor({}),
+	editor: lexicalEditor(LEXICAL_EDITOR_DEFAULT_CONFIG),
 	collections: [Users, Posts, Media],
 	typescript: {
 		outputFile: path.resolve(__dirname, 'payload-types.ts'),
 		declare: false,
 	},
-	plugins: [healthcheckPlugin()],
+	plugins: [
+		healthcheckPlugin(),
+		seoPlugin({
+			tabbedUI: true,
+			collections: ['posts'],
+			uploadsCollection: 'media',
+			generateTitle: ({ doc }) => {
+				// @ts-ignore
+				const title = z.string().parse(doc.title?.value);
+				return `Max Synnott - ${title}`;
+			},
+			generateDescription: ({ doc }) => {
+				// @ts-ignore
+				const description = z.string().parse(doc.description?.value);
+				return description;
+			},
+			generateURL: ({ doc }) => {
+				// @ts-ignore
+				const slug = z.string().parse(doc.slug?.value);
+				return `${getPublicEnvVar(
+					'PAYLOAD_PUBLIC_CLIENT_BASE_URL'
+				)}/posts/${slug}`;
+			},
+			fieldOverrides: {
+				title: {
+					required: true,
+				},
+				description: {
+					required: true,
+				},
+			},
+			interfaceName: 'SeoMetadata',
+		}),
+	],
 	db: postgresAdapter({
 		pool: {
 			connectionString: process.env.DATABASE_URI,

@@ -55,8 +55,10 @@ export interface Media {
 }
 export interface Post {
   id: number;
+  author: number | User;
   slug: string;
-  title?: string | null;
+  title: string;
+  description: string;
   body?: {
     root: {
       children: {
@@ -72,10 +74,15 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  author: number | User;
+  meta: SeoMetadata;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+export interface SeoMetadata {
+  title: string;
+  description: string;
+  image?: number | Media | null;
 }
 export interface PayloadPreference {
   id: number;
