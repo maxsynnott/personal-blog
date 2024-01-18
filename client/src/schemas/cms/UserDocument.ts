@@ -7,7 +7,7 @@ export const UserDocument = z.object({
 	createdAt: z.string().datetime(),
 	loginAttempts: z.number().nullable(),
 	displayName: z.string(),
-	avatar: z.union([z.number(), MediaDocument]),
+	avatar: z.union([z.number(), MediaDocument]).optional(),
 });
 
 export type UserDocument = z.infer<typeof UserDocument>;
