@@ -1,0 +1,63 @@
+import { AuthorAvatar } from '@/components/AuthorAvatar';
+import { PostDocument } from '@/schemas/cms/PostDocument';
+import { DateFormat, formatDate } from '@/utilities/formatDate';
+import { cx } from 'class-variance-authority';
+import Link from 'next/link';
+import { FC } from 'react';
+
+type Props = {
+	post: Pick<PostDocument, 'createdAt' | 'slug' | 'title' | 'author'>;
+};
+
+export const PostCard: FC<Props> = ({ post }) => {
+	if (typeof post.author === 'number') {
+		throw new Error('Post author is a number');
+	}
+
+	return (
+		<div className={cx(['flex', 'flex-col', 'space-y-4'])}>
+			<p className={cx('text-xs', 'text-primary-light', 'font-light')}>
+				{formatDate(post.createdAt, DateFormat.SHORT)}
+			</p>
+
+			<Link
+				href={`/posts/${post.slug}`}
+				className={cx([
+					'hover:text-primary-light',
+					'flex',
+					'flex-col',
+					'space-y-4',
+					'flex-1',
+				])}
+			>
+				<h3 className={cx(['font-medium', 'text-lg', 'line-clamp-2'])}>
+					{post.title}
+				</h3>
+
+				<p
+					className={cx([
+						'text-sm',
+						'text-primary-light',
+						'font-light',
+						'line-clamp-3',
+					])}
+				>
+					{'description goes here.'}
+				</p>
+			</Link>
+
+			<div className={cx(['flex', 'space-x-4', 'items-center'])}>
+				<AuthorAvatar author={post.author} />
+
+				<div>
+					<p className={cx(['font-semibold'])}>
+						{post.author.displayName}
+					</p>
+					<p className={cx(['text-sm', 'text-primary-light'])}>
+						Author
+					</p>
+				</div>
+			</div>
+		</div>
+	);
+};

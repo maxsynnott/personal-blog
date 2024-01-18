@@ -1,8 +1,8 @@
 import { cx } from 'class-variance-authority';
 import { FC } from 'react';
-import { PostAuthorAvatar } from './PostAuthorAvatar';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { formatDate } from '@/utilities/formatDate';
+import { AuthorAvatar } from '@/components/AuthorAvatar';
 
 type Props = {
 	post: Pick<PostDocument, 'author' | 'createdAt'>;
@@ -15,15 +15,13 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 
 	return (
 		<div className={cx(['flex', 'items-center', 'space-x-4'])}>
-			<PostAuthorAvatar author={post.author} />
+			<AuthorAvatar author={post.author} size="md" />
 
-			<div className={cx(['flex-1'])}>
+			<div>
 				<p className={cx(['font-semibold'])}>
 					{post.author.displayName}
 				</p>
-
 				<p className={cx(['text-sm', 'text-primary-light'])}>Author</p>
-
 				<p className={cx(['text-sm', 'text-primary-light'])}>
 					{formatDate(post.createdAt)}
 				</p>
