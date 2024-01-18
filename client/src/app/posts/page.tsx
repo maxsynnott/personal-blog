@@ -2,6 +2,7 @@ import { cms } from '@/clients/cms';
 import { cx } from 'class-variance-authority';
 import * as Separator from '@/components/radix/SeparatorPrimitive';
 import { PostCard } from './components/PostCard';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
 	title: 'All Posts',
