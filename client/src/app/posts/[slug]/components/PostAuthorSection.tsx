@@ -38,16 +38,18 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 			<PostAuthorAvatar author={post.author} />
 
 			<div>
-				<p className={cx(['text', 'font-semibold'])}>
+				<p className={cx(['font-semibold'])}>
 					{post.author.displayName}
 				</p>
+
+				<p className={cx(['text-sm', 'text-primary-light'])}>Author</p>
 
 				<Tooltip
 					contentProps={{ side: 'right' }}
 					content={tooltipContent}
 					mobileSupport={true}
 				>
-					<p className={cx(['text-primary-light'])}>
+					<p className={cx(['text-sm', 'text-primary-light'])}>
 						{formatDate(post.updatedAt)}
 						{postHasBeenUpdated && '*'}
 					</p>
