@@ -1,6 +1,7 @@
 import { PostDocumentListResponse } from '@/schemas/cms/PostDocumentListResponse';
 import { cmsFetch } from './cmsFetch';
 import { FindManyQueryParams } from '@/types/types';
+import { PostDocument } from '@/schemas/cms/PostDocument';
 
 type FindManyOptions = {
 	queryParams?: FindManyQueryParams<'posts'>;
@@ -33,7 +34,7 @@ const findUniqueBySlug = async (slug: string) => {
 	});
 
 	if (postDocumentListResponse.docs.length === 0) {
-		throw new Error(`No post found with slug: ${slug}`);
+		return null;
 	}
 	const postDocument = postDocumentListResponse.docs[0];
 

@@ -10,5 +10,5 @@ type Props = {
 export default async function Page({ params }: Props) {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
 
-	return <PostLivePreview initialPostDocument={post} />;
+	return <PostLivePreview initialPostDocument={post ?? undefined} />;
 }

@@ -1,6 +1,7 @@
 import { cms } from '@/clients/cms';
 import { RenderPost } from './components/RenderPost';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
 type Props = {
 	params: { slug: string };
@@ -8,6 +9,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
+	if (!post) return {};
 
 	const metadata: Metadata = post.meta;
 
@@ -20,6 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Page({ params }: Props) {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
+
+	if (!post) {
+		notFound();
+	}
 
 	return <RenderPost post={post} />;
 }
