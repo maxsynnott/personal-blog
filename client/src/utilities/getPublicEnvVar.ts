@@ -9,6 +9,7 @@ const envObjectToParse: Record<
 	string | undefined
 > = {
 	NEXT_PUBLIC_CMS_BASE_URL: process.env.NEXT_PUBLIC_CMS_BASE_URL,
+	NEXT_PUBLIC_CLIENT_BASE_URL: process.env.NEXT_PUBLIC_CLIENT_BASE_URL,
 };
 
 const env = PublicEnvironmentVariables.parse(envObjectToParse);
