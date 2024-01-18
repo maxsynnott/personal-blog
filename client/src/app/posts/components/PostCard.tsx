@@ -1,6 +1,7 @@
 import { AuthorAvatar } from '@/components/AuthorAvatar';
+import { FormatDate } from '@/components/FormatDate';
+import { DateFormat } from '@/enums';
 import { PostDocument } from '@/schemas/cms/PostDocument';
-import { DateFormat, formatDate } from '@/utilities/formatDate';
 import { cx } from 'class-variance-authority';
 import Link from 'next/link';
 import { FC } from 'react';
@@ -20,7 +21,10 @@ export const PostCard: FC<Props> = ({ post }) => {
 	return (
 		<div className={cx(['flex', 'flex-col', 'space-y-4'])}>
 			<p className={cx('text-xs', 'text-primary-light', 'font-light')}>
-				{formatDate(post.createdAt, DateFormat.SHORT)}
+				<FormatDate
+					dateString={post.createdAt}
+					dateFormat={DateFormat.SHORT}
+				/>
 			</p>
 
 			<Link

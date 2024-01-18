@@ -4,8 +4,8 @@ import { FC } from 'react';
 import { PostAuthorSection } from './PostAuthorSection';
 import { PostTitle } from './PostTitle';
 import { PostDocument } from '@/schemas/cms/PostDocument';
-import { formatDate } from '@/utilities/formatDate';
 import * as Separator from '@/components/radix/SeparatorPrimitive';
+import { FormatDate } from '@/components/FormatDate';
 
 type Props = {
 	post: Omit<PostDocument, 'id'>;
@@ -31,7 +31,10 @@ export const RenderPost: FC<Props> = ({ post }) => {
 			{postHasBeenUpdated && (
 				<p className={cx(['text-xs', 'text-primary-light'])}>
 					This post was last updated on{' '}
-					{formatDate(post.updatedAt, 'MMMM D, YYYY [at] h:mm A')}
+					<FormatDate
+						dateString={post.updatedAt}
+						dateFormat="MMMM D, YYYY [at] h:mm A"
+					/>
 				</p>
 			)}
 
