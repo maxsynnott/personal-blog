@@ -1,0 +1,15 @@
+version: 2
+updates:
+    - directory: /cms
+      package-ecosystem: 'npm'
+      schedule:
+          interval: 'daily'
+      open-pull-requests-limit: 0
+      versioning-strategy: increase
+
+    - directory: /client
+      package-ecosystem: 'npm'
+      schedule:
+          interval: 'daily'
+      open-pull-requests-limit: 0
+      versioning-strategy: increase
