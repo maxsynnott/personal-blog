@@ -1,3 +1,4 @@
+import { cms } from '@/clients/cms';
 import { PostLivePreview } from './components/PostLivePreview';
 
 type Props = {
@@ -7,5 +8,7 @@ type Props = {
 };
 
 export default async function Page({ params }: Props) {
-	return <PostLivePreview />;
+	const post = await cms.posts.findUniqueBySlug(params.slug);
+
+	return <PostLivePreview initialPostDocument={post} />;
 }

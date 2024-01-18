@@ -6,7 +6,7 @@ import { getPublicEnvVar } from '@/utilities/getPublicEnvVar';
 import { RenderPost } from '../../components/RenderPost';
 
 type Props = {
-	initialPostDocument?: PostDocument;
+	initialPostDocument?: Omit<PostDocument, 'id'>;
 };
 
 export const PostLivePreview = ({ initialPostDocument }: Props) => {
