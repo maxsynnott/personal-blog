@@ -53,8 +53,8 @@ export const PostCard: FC<Props> = ({ post }) => {
 				</p>
 			</Link>
 
-			<div className={cx(['flex', 'space-x-4', 'items-center'])}>
-				<AuthorAvatar author={post.author} />
+			<div className={cx(['flex', 'space-x-3', 'items-center'])}>
+				<AuthorAvatar author={post.author} size="sm" />
 
 				<div>
 					<p className={cx(['font-semibold'])}>

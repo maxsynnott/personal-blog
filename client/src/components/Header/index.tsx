@@ -1,10 +1,11 @@
 import { cx } from 'class-variance-authority';
 import { HeaderLogo } from './HeaderLogo';
 import { HeaderLinks } from './HeaderLinks';
-import { HEADER_LINKS } from './constants';
+import { HEADER_LINKS, HEADER_SOCIAL_LINKS } from './constants';
 import { HeaderMobileMenuButton } from './HeaderMobileMenuButton';
 import { MobileMenu } from './MobileMenu';
 import { HeaderContextProvider } from './HeaderContextProvider';
+import { HeaderSocialLinks } from './HeaderSocialLinks';
 
 export const Header = () => {
 	return (
@@ -34,6 +35,7 @@ export const Header = () => {
 						<HeaderLinks links={HEADER_LINKS} />
 					</div>
 
+					<HeaderSocialLinks socialLinks={HEADER_SOCIAL_LINKS} />
 					<HeaderMobileMenuButton />
 				</div>
 
