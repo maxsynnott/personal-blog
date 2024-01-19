@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 	// || is intentionally used over ?? here so that an empty string will default
 	const metadata: Metadata = {
-		title: post.meta.title.trim() || post.title,
-		description: post.meta.description.trim() || post.description,
+		title: post.meta.title?.trim() || post.title,
+		description: post.meta.description?.trim() || post.description,
 	};
 
 	if (typeof post.author !== 'number') {
