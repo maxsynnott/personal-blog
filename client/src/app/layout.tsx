@@ -24,8 +24,16 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en">
-			<body className={cx([interFont.className, 'text-primary'])}>
+		<html lang="en" className={cx(['h-full'])}>
+			<body
+				className={cx([
+					interFont.className,
+					'text-primary',
+					'flex',
+					'flex-col',
+					'h-full',
+				])}
+			>
 				<TooltipPrimitive.Provider>
 					<Header />
 
