@@ -13,3 +13,4 @@ updates:
           interval: 'daily'
       open-pull-requests-limit: 0
       versioning-strategy: increase
+
