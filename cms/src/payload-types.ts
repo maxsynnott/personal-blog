@@ -74,14 +74,14 @@ export interface Post {
     };
     [k: string]: unknown;
   } | null;
-  meta: SeoMetadata;
+  meta?: SeoMetadata;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 export interface SeoMetadata {
-  title: string;
-  description: string;
+  title?: string | null;
+  description?: string | null;
 }
 export interface PayloadPreference {
   id: number;

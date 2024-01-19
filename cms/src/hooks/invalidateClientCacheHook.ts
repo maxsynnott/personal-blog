@@ -5,7 +5,7 @@ import { PayloadRequest } from 'payload/types';
 export const invalidateClientCacheHook = async (args: {
 	req: PayloadRequest;
 }) => {
-	if (args.req.query.autosave === 'true') return;
+	if (args.req.query?.autosave === 'true') return;
 
 	// In the future these tags can be dynamically generated based on the content for more fine-grained invalidation
 	const tags = ['cms'];

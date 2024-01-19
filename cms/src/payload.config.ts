@@ -95,14 +95,6 @@ export default buildConfig({
 					'PAYLOAD_PUBLIC_CLIENT_BASE_URL'
 				)}/posts/${slug}`;
 			},
-			fieldOverrides: {
-				title: {
-					required: true,
-				},
-				description: {
-					required: true,
-				},
-			},
 			interfaceName: 'SeoMetadata',
 		}),
 	],

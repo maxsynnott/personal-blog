@@ -11,12 +11,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const post = await cms.posts.findUniqueBySlug(params.slug);
 	if (!post) return {};
 
-	const metadata: Metadata = post.meta;
+	// || is intentionally used over ?? here so that an empty string will default
+	const metadata: Metadata = {
+		title: post.meta.title.trim() || post.title,
+		description: post.meta.description.trim() || post.description,
+	};
 
 	if (typeof post.author !== 'number') {
-		metadata.creator = post.author.displayName;
+		metadata.authors = [{ name: post.author.displayName }];
 	}
-
 	return metadata;
 }
 
