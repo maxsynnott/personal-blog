@@ -1,16 +1,16 @@
 version: 2
+
 updates:
     - directory: /cms
       package-ecosystem: 'npm'
       schedule:
           interval: 'daily'
-      open-pull-requests-limit: 0
       versioning-strategy: increase
+      open-pull-requests-limit: 100
 
     - directory: /client
       package-ecosystem: 'npm'
       schedule:
           interval: 'daily'
-      open-pull-requests-limit: 0
       versioning-strategy: increase
-
+      open-pull-requests-limit: 100
