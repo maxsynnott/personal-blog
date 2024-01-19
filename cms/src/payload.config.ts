@@ -1,7 +1,14 @@
-import dotenv from 'dotenv';
-dotenv.config();
-
 import path from 'path';
+import dotenv from 'dotenv';
+
+if (process.env.NODE_ENV !== 'production') {
+	const envFileName = process.env.NODE_ENV === 'test' ? '.env.test' : '.env';
+	const envFilePath = path.join(__dirname, '..', envFileName);
+	dotenv.config({
+		path: envFilePath,
+		debug: process.env.NODE_ENV === 'test' || undefined,
+	});
+}
 
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { buildConfig } from 'payload/config';
@@ -17,6 +24,7 @@ import { z } from 'zod';
 import Media from './collections/Media';
 import seoPlugin from '@payloadcms/plugin-seo';
 import { LEXICAL_EDITOR_DEFAULT_CONFIG } from './constants';
+import { getEnvVar } from './utilities/getEnvVar';
 
 export default buildConfig({
 	admin: {
@@ -100,7 +108,7 @@ export default buildConfig({
 	],
 	db: postgresAdapter({
 		pool: {
-			connectionString: process.env.DATABASE_URI,
+			connectionString: getEnvVar('DATABASE_URI'),
 		},
 	}),
 	onInit: async (payload) => {

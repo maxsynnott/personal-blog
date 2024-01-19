@@ -2,23 +2,10 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 import { getEnvVar } from './utilities/getEnvVar';
-
-import express from 'express';
-import payload from 'payload';
-
-const app = express();
+import { initApp } from './app';
 
 const start = async () => {
-	// Initialize Payload
-	await payload.init({
-		secret: getEnvVar('PAYLOAD_SECRET'),
-		express: app,
-		onInit: async () => {
-			payload.logger.info(`Payload Admin URL: ${payload.getAdminURL()}`);
-		},
-	});
-
-	// Add your own express routes here
+	const app = await initApp({ payloadSecret: getEnvVar('PAYLOAD_SECRET') });
 
 	const port = process.env.PORT ?? 8080;
 	app.listen(port, async () => {

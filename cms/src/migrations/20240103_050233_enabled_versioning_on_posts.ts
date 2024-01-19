@@ -66,7 +66,7 @@ END $$;
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
 await payload.db.drizzle.execute(sql`
 
-DROP TABLE "_posts_v";
+DROP TABLE "_posts_v" CASCADE;
 DROP TABLE "_posts_v_rels";
 ALTER TABLE "posts" ALTER COLUMN "slug" SET NOT NULL;
 ALTER TABLE "posts" DROP COLUMN IF EXISTS "_status";`);

@@ -81,7 +81,7 @@ await payload.db.drizzle.execute(sql`
 ALTER TABLE "_posts_v_rels" DROP CONSTRAINT "_posts_v_rels_authors_id_authors_id_fk";
 
 DROP TABLE "posts_rels";
-DROP TABLE "authors";
+DROP TABLE "authors" CASCADE;
 DROP TABLE "authors_rels";
 ALTER TABLE "_posts_v_rels" DROP COLUMN IF EXISTS "authors_id";`);
 
