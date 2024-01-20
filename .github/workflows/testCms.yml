@@ -1,0 +1,63 @@
+name: Test CMS
+
+on:
+    pull_request:
+        branches: [master]
+        paths:
+            - '.github/workflows/testCms.yml'
+            - 'cms/**'
+
+jobs:
+    testCms:
+        runs-on: ubuntu-latest
+
+        services:
+            postgres:
+                image: postgres:16.1
+                env:
+                    POSTGRES_USER: user
+                    POSTGRES_PASSWORD: password
+                    POSTGRES_DB: payload_test
+                ports:
+                    - '5433:5432'
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+        strategy:
+            matrix:
+                node-version: [18.14.2]
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4.0.0
+              with:
+                  fetch-depth: 0
+
+            - name: Use Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v3.8.1
+              with:
+                  node-version: ${{ matrix.node-version }}
+
+            - name: Cache dependencies
+              uses: actions/cache@v3
+              with:
+                  path: ~/.npm
+                  key: cms-npm-${{ hashFiles('cms/package-lock.json') }}
+                  restore-keys: cms-npm-
+
+            - name: Install dependencies
+              working-directory: ./cms
+              run: npm ci
+
+            # This is a temp hacky fix to get the tests to run.
+            # TODO: Find a more elegant solution
+            - name: Copy .env file
+              working-directory: ./cms
+              run: cp .env.test .env
+
+            - name: Test
+              working-directory: ./cms
+              run: npm test
