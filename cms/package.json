@@ -20,7 +20,7 @@
 		"posttest": "DATABASE_URI=postgres://user:password@127.0.0.1:5433/payload_test payload migrate:reset"
 	},
 	"dependencies": {
-		"@payloadcms/bundler-vite": "^0.1.5",
+		"@payloadcms/bundler-vite": "^0.1.6",
 		"@payloadcms/db-postgres": "^0.x",
 		"@payloadcms/plugin-seo": "^2.2.0",
 		"@payloadcms/richtext-lexical": "^0.5.2",
