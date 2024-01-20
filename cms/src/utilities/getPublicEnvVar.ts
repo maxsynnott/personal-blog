@@ -1,17 +1,26 @@
 import { PublicEnvironmentVariables } from '../schemas/PublicEnvironmentVariables';
 
-type PublicEnvironmentVariablesKey = keyof PublicEnvironmentVariables;
+export const getPublicEnvVar = <
+	Key extends keyof PublicEnvironmentVariables,
+	ShouldThrow extends boolean = true
+>(
+	key: Key,
+	shouldThrow?: ShouldThrow
+): ShouldThrow extends true
+	? PublicEnvironmentVariables[Key]
+	: PublicEnvironmentVariables[Key] | undefined => {
+	// Had some trouble with TS correctly setting the default to true
+	const _shouldThrow = shouldThrow ?? true;
 
-// "Note that dynamic lookups will not be inlined" from: https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#bundling-environment-variables-for-the-browser
-// Due to this we must manually reference the environment variables we want to use in the browser.
-const envObjectToParse: Record<
-	PublicEnvironmentVariablesKey,
-	string | undefined
-> = {
-	PAYLOAD_PUBLIC_CLIENT_BASE_URL: process.env.PAYLOAD_PUBLIC_CLIENT_BASE_URL,
-	PAYLOAD_PUBLIC_SERVER_BASE_URL: process.env.PAYLOAD_PUBLIC_SERVER_BASE_URL,
+	// The || undefined is to convert empty strings to undefined
+	const valueToParse: string | undefined = process.env[key] || undefined;
+
+	const schema = PublicEnvironmentVariables.shape[key];
+	const value = _shouldThrow
+		? schema.parse(valueToParse)
+		: schema.optional().parse(valueToParse);
+
+	// I tried many different methods to get ts to comply but couldn't quite get there
+	// @ts-ignore
+	return value;
 };
-
-const env = PublicEnvironmentVariables.parse(envObjectToParse);
-
-export const getPublicEnvVar = (key: PublicEnvironmentVariablesKey) => env[key];

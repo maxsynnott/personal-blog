@@ -1,15 +1,22 @@
 import path from 'path';
 import dotenv from 'dotenv';
+import { getEnvVar } from './utilities/getEnvVar';
 
-if (process.env.NODE_ENV !== 'production') {
-	const envFileName = process.env.NODE_ENV === 'test' ? '.env.test' : '.env';
+const nodeEnv = getEnvVar('NODE_ENV', false);
+if (nodeEnv !== 'production') {
+	const envFileName = nodeEnv === 'test' ? '.env.test' : '.env';
 	const envFilePath = path.join(__dirname, '..', envFileName);
 	dotenv.config({
 		path: envFilePath,
-		debug: process.env.NODE_ENV === 'test' || undefined,
+		debug: nodeEnv === 'test' || undefined,
 	});
 }
 
+// This is needed here as well it is run on client side
+import { validatePublicEnvVars } from './utilities/validatePublicEnvVars';
+validatePublicEnvVars();
+
+import { getPublicEnvVar } from './utilities/getPublicEnvVar';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { buildConfig } from 'payload/config';
 
@@ -18,18 +25,16 @@ import Posts from './collections/Posts';
 import { seed } from './seed';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { healthcheckPlugin } from './plugins/healthcheck';
-import { getPublicEnvVar } from './utilities/getPublicEnvVar';
 import { viteBundler } from '@payloadcms/bundler-vite';
 import { z } from 'zod';
 import Media from './collections/Media';
 import seoPlugin from '@payloadcms/plugin-seo';
 import { LEXICAL_EDITOR_DEFAULT_CONFIG } from './constants';
-import { getEnvVar } from './utilities/getEnvVar';
 
 export default buildConfig({
 	admin: {
 		autoLogin:
-			process.env.PAYLOAD_PUBLIC_ENABLE_AUTOLOGIN === 'true'
+			getPublicEnvVar('PAYLOAD_PUBLIC_ENABLE_AUTOLOGIN', false) === 'true'
 				? {
 						email: 'admin@example.com',
 						password: 'password',
@@ -108,11 +113,12 @@ export default buildConfig({
 	],
 	db: postgresAdapter({
 		pool: {
-			connectionString: getEnvVar('DATABASE_URI'),
+			// This unfortunately runs client side and therefore it is required to not throw when this is empty
+			connectionString: getEnvVar('DATABASE_URI', false),
 		},
 	}),
 	onInit: async (payload) => {
-		if (process.env.PAYLOAD_SEED === 'true') {
+		if (getEnvVar('PAYLOAD_SEED', false) === 'true') {
 			await seed(payload);
 		}
 	},

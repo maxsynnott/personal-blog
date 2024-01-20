@@ -11,7 +11,7 @@ const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
 	description:
-		"Max Synnott's blog is where he writes about programming, travel, DIY, meditation, and whatever he happens to find interesting at the moment. Take a look and maybe you'll find something interesting too.",
+		"Max Synnott's blog is where he writes about programming, travel, DIY, meditation etc. Basically whatever he happens to find interesting at the moment. Take a look and maybe you'll find something interesting too.",
 	generator: 'Next.js',
 	publisher: 'Max Synnott',
 	title: { template: "%s | Max's blog", default: "Max's blog" },
