@@ -15,6 +15,7 @@
 		"generate:types": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload generate:types",
 		"generate:graphQLSchema": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload generate:graphQLSchema",
 		"payload": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload",
+		"lint": "tsc",
 		"pretest": "DATABASE_URI=postgres://user:password@127.0.0.1:5433/payload_test payload migrate",
 		"test": "jest --forceExit --detectOpenHandles",
 		"posttest": "DATABASE_URI=postgres://user:password@127.0.0.1:5433/payload_test payload migrate:reset"

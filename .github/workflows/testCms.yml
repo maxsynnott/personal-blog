@@ -58,6 +58,10 @@ jobs:
               working-directory: ./cms
               run: cp .env.test .env
 
+            - name: Lint
+              working-directory: ./cms
+              run: npm run lint
+
             - name: Test
               working-directory: ./cms
               run: npm test
