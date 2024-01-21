@@ -2,9 +2,11 @@
 
 import { FC, useCallback } from 'react';
 import { HeaderLinkDef } from './types';
-import { cva, cx } from 'class-variance-authority';
-import Link from 'next/link';
+import { cx } from 'class-variance-authority';
+import NextLink from 'next/link';
 import { useHeaderContext } from './HeaderContextProvider';
+import { Flex, Box } from '@radix-ui/themes';
+import { mobileMenuLinkStyle } from './styles';
 
 type Props = {
 	links: HeaderLinkDef[];
@@ -21,44 +23,32 @@ export const MobileMenu: FC<Props> = ({ links }) => {
 	if (!mobileMenuIsOpen) return null;
 
 	return (
-		<div
-			className={cx([
-				'md:hidden',
-				'absolute',
-				'w-full',
-				'flex',
-				'flex-col',
-				'bg-white',
-				'p-4',
-				'pt-0',
-				'border-b',
-			])}
+		<Flex
+			position="absolute"
+			display={{ initial: 'flex', md: 'none' }}
+			direction="column"
+			p="4"
+			pt="2"
+			width="100%"
+			className={cx(['border-b', 'border-gray-6', 'bg-gray-1'])}
 		>
 			{links.map(({ href, text }) => {
 				const isActive = activeHref === href;
 
-				const style = cva(['p-3', 'rounded'], {
-					variants: {
-						state: {
-							active: ['bg-primary-light', 'text-white'],
-							inactive: ['hover:bg-gray-100'],
-						},
-					},
-				});
-
 				return (
-					<Link
+					<Box
+						asChild
 						key={href}
-						href={href}
-						className={style({
-							state: isActive ? 'active' : 'inactive',
-						})}
 						onClick={closeMobileMenu}
+						className={mobileMenuLinkStyle({
+							active: isActive,
+						})}
+						p="3"
 					>
-						{text}
-					</Link>
+						<NextLink href={href}>{text}</NextLink>
+					</Box>
 				);
 			})}
-		</div>
+		</Flex>
 	);
 };

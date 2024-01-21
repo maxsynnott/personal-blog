@@ -1,10 +1,11 @@
 'use client';
 
 import { FC } from 'react';
-import { cva, cx } from 'class-variance-authority';
 import { HeaderLinkDef } from './types';
-import Link from 'next/link';
+import NextLink from 'next/link';
+import { Link } from '@radix-ui/themes';
 import { useHeaderContext } from './HeaderContextProvider';
+import { Flex } from '@radix-ui/themes';
 
 type Props = {
 	links: HeaderLinkDef[];
@@ -14,38 +15,17 @@ export const HeaderLinks: FC<Props> = ({ links }) => {
 	const { activeHref } = useHeaderContext();
 
 	return (
-		<ul className={cx(['hidden', 'md:flex', 'space-x-6'])}>
+		<Flex display={{ initial: 'none', md: 'flex' }} gap="6">
 			{links.map(({ text, href }) => {
 				const isActive = activeHref === href;
-
-				const style = cva(
-					['text-sm', 'transition-colors', 'font-medium'],
-					{
-						variants: {
-							state: {
-								active: ['text-primary'],
-								inactive: [
-									'hover:text-primary',
-									'text-primary-light',
-								],
-							},
-						},
-					}
-				);
+				const color = isActive ? undefined : 'gray';
 
 				return (
-					<li key={href}>
-						<Link
-							className={style({
-								state: isActive ? 'active' : 'inactive',
-							})}
-							href={href}
-						>
-							{text}
-						</Link>
-					</li>
+					<Link key={href} asChild color={color}>
+						<NextLink href={href}>{text}</NextLink>
+					</Link>
 				);
 			})}
-		</ul>
+		</Flex>
 	);
 };

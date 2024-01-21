@@ -1,4 +1,7 @@
 import './globals.scss';
+import '@radix-ui/themes/styles.css';
+import './theme-config.scss';
+
 import { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -7,6 +10,8 @@ import { Inter } from 'next/font/google';
 import { cx } from 'class-variance-authority';
 import * as TooltipPrimitive from '@/components/radix/TooltipPrimitive';
 import { Footer } from '@/components/Footer';
+import { Theme } from '@radix-ui/themes';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -24,23 +29,17 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html lang="en" className={cx(['h-full'])}>
-			<body
-				className={cx([
-					interFont.className,
-					'text-primary',
-					'flex',
-					'flex-col',
-					'h-full',
-				])}
-			>
-				<TooltipPrimitive.Provider>
-					<Header />
+		<html suppressHydrationWarning lang="en" className={cx(['h-full'])}>
+			<body className={cx([interFont.className, 'h-full'])}>
+				<ThemeProvider attribute="class">
+					<Theme className={cx(['flex', 'flex-col', 'h-full'])}>
+						<Header />
 
-					{children}
+						{children}
 
-					<Footer />
-				</TooltipPrimitive.Provider>
+						<Footer />
+					</Theme>
+				</ThemeProvider>
 
 				<SpeedInsights />
 				<Analytics />

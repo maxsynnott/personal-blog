@@ -1,11 +1,11 @@
-import { cx } from 'class-variance-authority';
-import Link from 'next/link';
+import NextLink from 'next/link';
 import { FC } from 'react';
+import { Link } from '@radix-ui/themes';
 
 export const HeaderLogo: FC = () => {
 	return (
-		<Link href="/" className={cx(['text-xl', 'font-semibold'])}>
-			Max Synnott
+		<Link asChild size="4">
+			<NextLink href="/">Max Synnott</NextLink>
 		</Link>
 	);
 };
