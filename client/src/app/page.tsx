@@ -1,5 +1,4 @@
 import { cx } from 'class-variance-authority';
-import { Metadata } from 'next';
 import Link from 'next/link';
 
 export default function Page() {
@@ -81,7 +80,7 @@ export default function Page() {
 						'w-fit',
 					])}
 				>
-					View posts
+					View blog
 				</Link>
 			</div>
 		</div>

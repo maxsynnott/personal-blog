@@ -6,6 +6,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { Inter } from 'next/font/google';
 import { cx } from 'class-variance-authority';
 import * as TooltipPrimitive from '@/components/radix/TooltipPrimitive';
+import { Footer } from '@/components/Footer';
 
 const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -37,6 +38,8 @@ export default function RootLayout({
 					<Header />
 
 					{children}
+
+					<Footer />
 				</TooltipPrimitive.Provider>
 
 				<SpeedInsights />
