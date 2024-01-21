@@ -14,13 +14,15 @@ export default function Page() {
 				'px-4',
 			])}
 		>
-			<div className={cx(['flex', 'flex-col'])}>
-				<h2 className={cx(['text-3xl', 'font-bold'])}>Welcome to</h2>
+			<div className={cx(['flex', 'flex-col', 'max-w-xl'])}>
+				<h2 className={cx(['text-2xl', 'font-bold'])}>
+					Welcome to the personal website of
+				</h2>
 
 				<h1
 					className={cx([
 						'font-extrabold',
-						'text-7xl',
+						'text-6xl',
 						'text-transparent',
 						'bg-gradient-to-r',
 						'from-sky-500',
@@ -28,7 +30,7 @@ export default function Page() {
 						'bg-clip-text',
 					])}
 				>
-					MAX'S BLOG
+					MAX SYNNOTT
 				</h1>
 
 				<p className={cx(['pt-6', 'font-medium'])}>
@@ -55,8 +57,14 @@ export default function Page() {
 				</ul>
 
 				<p className={cx(['font-medium'])}>
-					Basically whatever I find interesting. Maybe you'll find
-					something interesting too?
+					I might post some photography too.
+					<br />I don't know, it's my website, I'm just going to do
+					whatever I find interesting.
+					<br />
+					Maybe you'll find something interesting too?
+					<span className={cx(['text-3xl', 'font-bold'])}>
+						¯\_(ツ)_/¯
+					</span>
 				</p>
 
 				<Link
