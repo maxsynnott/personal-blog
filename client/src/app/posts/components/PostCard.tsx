@@ -19,14 +19,12 @@ export const PostCard: FC<Props> = ({ post }) => {
 		throw new Error('Post author is a number');
 	}
 
-	const href = `/posts/${post.slug}`;
-
 	return (
 		<Card size="1" variant="ghost" className={cx(['bg-gray-3'])}>
 			<Flex direction="column" height="100%" gap="4">
 				<Box asChild grow="1">
 					<NextLink
-						href={href}
+						href={`/posts/${post.slug}`}
 						className={cx(['hover:text-gray-11'])}
 					>
 						<Inset side="top" pb="current">
