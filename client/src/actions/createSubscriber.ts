@@ -10,11 +10,12 @@ const schema = z.object({ email: z.string().email() });
 
 type CreateSubscriberState =
 	| {
+			success: false;
 			error: {
 				message: string;
 			};
 	  }
-	| { success: true }
+	| { success: true; data: { contactId: string } }
 	| null;
 
 export const createSubscriber = async (
@@ -28,13 +29,16 @@ export const createSubscriber = async (
 		email,
 	});
 
-	if (response.error) {
+	const contactId = response.data?.id;
+
+	if (response.error || !contactId) {
 		return {
+			success: false,
 			error: {
 				message: 'Something went wrong. Please try again.',
 			},
 		};
 	}
 
-	return { success: true };
+	return { success: true, data: { contactId } };
 };

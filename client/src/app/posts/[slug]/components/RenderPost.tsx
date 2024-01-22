@@ -5,6 +5,7 @@ import { PostAuthorSection } from './PostAuthorSection';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { FormatDate } from '@/components/FormatDate';
 import { Flex, Text, Heading, Separator, Box } from '@radix-ui/themes';
+import { SubscribeSection } from './SubscribeSection';
 
 type Props = {
 	post: Omit<PostDocument, 'id'>;
@@ -15,10 +16,10 @@ export const RenderPost: FC<Props> = ({ post }) => {
 
 	return (
 		<Flex
-			pt="9"
+			py="9"
 			direction="column"
 			mx="auto"
-			px={{ initial: '4' }}
+			px="4"
 			className={cx(['max-w-3xl'])}
 			gap="5"
 		>
@@ -51,6 +52,12 @@ export const RenderPost: FC<Props> = ({ post }) => {
 			) : (
 				<p>No body</p>
 			)}
+
+			<Separator asChild>
+				<Box className={cx(['w-full'])} />
+			</Separator>
+
+			<SubscribeSection />
 		</Flex>
 	);
 };

@@ -1,35 +1,25 @@
 'use client';
 
-import {
-	ButtonHTMLAttributes,
-	DetailedHTMLProps,
-	FC,
-	PropsWithChildren,
-} from 'react';
+import { Button } from '@radix-ui/themes';
+import { ComponentProps, FC } from 'react';
 import { useFormStatus } from 'react-dom';
 
 type Props = Omit<
-	DetailedHTMLProps<
-		ButtonHTMLAttributes<HTMLButtonElement>,
-		HTMLButtonElement
-	>,
-	'disabled' | 'aria-disabled' | 'children' | 'type'
+	ComponentProps<typeof Button>,
+	'disabled' | 'aria-disabled' | 'type'
 >;
 
-export const SubmitButton: FC<PropsWithChildren<Props>> = ({
-	children,
-	...props
-}) => {
+export const SubmitButton: FC<Props> = ({ children, ...props }) => {
 	const { pending } = useFormStatus();
 
 	return (
-		<button
+		<Button
 			type="submit"
 			disabled={pending}
 			aria-disabled={pending}
 			{...props}
 		>
 			{children}
-		</button>
+		</Button>
 	);
 };

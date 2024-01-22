@@ -1,5 +1,4 @@
 import { ComponentProps, FC } from 'react';
-import * as AvatarPrimitive from '@/components/radix/AvatarPrimitive';
 import { UserDocument } from '@/schemas/cms/UserDocument';
 import { MediaDocument } from '@/schemas/cms/MediaDocument';
 import { getPublicEnvVar } from '@/utilities/getPublicEnvVar';
