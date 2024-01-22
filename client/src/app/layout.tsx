@@ -1,6 +1,4 @@
-import './globals.scss';
-import '@radix-ui/themes/styles.css';
-import './theme-config.scss';
+import './globals.css';
 
 import { Metadata } from 'next';
 import { Header } from '@/components/Header';

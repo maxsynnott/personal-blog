@@ -1,0 +1,41 @@
+@import 'tailwindcss/base';
+@import '@radix-ui/themes/styles.css';
+@import './theme-config.css';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+body {
+	scroll-snap-type: mandatory;
+}
+
+.post-body p {
+	margin-bottom: 1.5rem;
+}
+
+.post-body h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: bold;
+}
+
+.post-body h2 {
+	font-size: 2rem;
+}
+
+.post-body h3 {
+	font-size: 1.5rem;
+}
+
+.post-body h4 {
+	font-size: 1.25rem;
+}
+
+.post-body h5 {
+	font-size: 1rem;
+}
+
+.post-body h6 {
+	font-size: 0.875rem;
+}
