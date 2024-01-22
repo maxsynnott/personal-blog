@@ -2,10 +2,9 @@ import { RenderLexicalContent } from '@/components/RenderLexicalContent';
 import { cx } from 'class-variance-authority';
 import { FC } from 'react';
 import { PostAuthorSection } from './PostAuthorSection';
-import { PostTitle } from './PostTitle';
 import { PostDocument } from '@/schemas/cms/PostDocument';
-import * as Separator from '@/components/radix/SeparatorPrimitive';
 import { FormatDate } from '@/components/FormatDate';
+import { Flex, Text, Heading, Separator } from '@radix-ui/themes';
 
 type Props = {
 	post: Omit<PostDocument, 'id'>;
@@ -15,36 +14,31 @@ export const RenderPost: FC<Props> = ({ post }) => {
 	const postHasBeenUpdated = post.updatedAt !== post.createdAt;
 
 	return (
-		<div
-			className={cx([
-				'container',
-				'mx-auto',
-				'lg:px-64',
-				'md:px-16',
-				'px-4',
-				'flex',
-				'flex-col',
-				'space-y-6',
-				'pt-12',
-			])}
+		<Flex
+			pt="9"
+			direction="column"
+			mx="auto"
+			px={{ initial: '4' }}
+			className={cx(['max-w-3xl'])}
+			gap="5"
 		>
 			{postHasBeenUpdated && (
-				<p className={cx(['text-xs', 'text-primary-light'])}>
+				<Text as="p" size="1" weight="light">
 					This post was last updated on{' '}
 					<FormatDate
 						dateString={post.updatedAt}
 						dateFormat="MMMM D, YYYY [at] h:mm A"
 					/>
-				</p>
+				</Text>
 			)}
 
 			<PostAuthorSection post={post} />
 
-			<Separator.Root
-				className={cx(['h-px', 'w-full', 'bg-slate-200'])}
-			/>
+			<Separator className={cx(['w-full'])} />
 
-			<PostTitle title={post.title ?? 'Untitled'} />
+			<Heading as="h1" size="8">
+				{post.title}
+			</Heading>
 
 			{post.body ? (
 				<RenderLexicalContent
@@ -55,6 +49,6 @@ export const RenderPost: FC<Props> = ({ post }) => {
 			) : (
 				<p>No body</p>
 			)}
-		</div>
+		</Flex>
 	);
 };

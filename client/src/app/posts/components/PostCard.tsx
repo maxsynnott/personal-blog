@@ -35,9 +35,9 @@ export const PostCard: FC<Props> = ({ post }) => {
 								alt="Bold typography"
 								className={cx([
 									'w-full',
-									'h-full',
-									'object-cover',
+									// Maybe this value should be reconsidered
 									'h-48',
+									'object-cover',
 								])}
 							/>
 						</Inset>

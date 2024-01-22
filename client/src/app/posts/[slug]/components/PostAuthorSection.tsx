@@ -3,6 +3,7 @@ import { FC } from 'react';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { AuthorAvatar } from '@/components/AuthorAvatar';
 import { FormatDate } from '@/components/FormatDate';
+import { Flex, Box, Text } from '@radix-ui/themes';
 
 type Props = {
 	post: Pick<PostDocument, 'author' | 'createdAt'>;
@@ -14,18 +15,25 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 	}
 
 	return (
-		<div className={cx(['flex', 'items-center', 'space-x-4'])}>
-			<AuthorAvatar author={post.author} size="md" />
+		<Flex align="center" gap="2">
+			<AuthorAvatar author={post.author} size="5" radius="full" />
 
-			<div>
-				<p className={cx(['font-semibold'])}>
+			<Box>
+				<Text as="p" weight="bold" size="3">
 					{post.author.displayName}
-				</p>
-				<p className={cx(['text-sm', 'text-primary-light'])}>Author</p>
-				<p className={cx(['text-sm', 'text-primary-light'])}>
+				</Text>
+
+				<Text
+					as="p"
+					size="2"
+					weight="light"
+					className={cx(['text-sm', 'text-primary-light'])}
+				>
+					Author
+					<br />
 					<FormatDate dateString={post.createdAt} />
-				</p>
-			</div>
-		</div>
+				</Text>
+			</Box>
+		</Flex>
 	);
 };
