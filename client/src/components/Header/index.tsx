@@ -5,7 +5,7 @@ import { HEADER_LINKS } from './constants';
 import { HeaderMobileMenuButton } from './HeaderMobileMenuButton';
 import { MobileMenu } from './MobileMenu';
 import { HeaderContextProvider } from './HeaderContextProvider';
-import { Box, Flex } from '@radix-ui/themes';
+import { Box, Flex, Separator } from '@radix-ui/themes';
 import { ThemeButton } from './ThemeButton';
 
 export const Header = () => {
@@ -19,15 +19,22 @@ export const Header = () => {
 			>
 				<nav>
 					<Flex align="center" justify="between" p="4">
-						<Flex align="center" gap="8">
-							<HeaderLogo />
+						<HeaderLogo />
 
-							<HeaderLinks links={HEADER_LINKS} />
-						</Flex>
+						<Flex align="center" gap="4">
+							<Flex
+								display={{ initial: 'none', md: 'flex' }}
+								align="center"
+								gap="4"
+							>
+								<HeaderLinks links={HEADER_LINKS} />
+								<Separator orientation="vertical" />
+							</Flex>
 
-						<Flex align="center" gap="6">
-							<ThemeButton />
-							<HeaderMobileMenuButton />
+							<Flex align="center" gap="6">
+								<ThemeButton />
+								<HeaderMobileMenuButton />
+							</Flex>
 						</Flex>
 					</Flex>
 

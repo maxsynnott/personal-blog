@@ -1,88 +1,53 @@
 import { cx } from 'class-variance-authority';
-import Link from 'next/link';
+import NextLink from 'next/link';
+import { Flex, Heading, Text, Button, Container } from '@radix-ui/themes';
+import { ReaderIcon } from '@radix-ui/react-icons';
 
 export default function Page() {
 	return (
-		<div
-			className={cx([
-				'flex-1',
-				'flex',
-				'flex-col',
-				'justify-center',
-				'items-center',
-				'px-4',
-			])}
-		>
-			<div className={cx(['flex', 'flex-col', 'max-w-xl'])}>
-				<h2 className={cx(['text-2xl', 'font-bold'])}>
-					Welcome to the personal website of
-				</h2>
+		<Flex height="100%" justify="center" align="center" px="4">
+			<Flex direction="column" gap="6">
+				<Flex direction="column" align="start">
+					<Heading as="h2" size="4">
+						Welcome to the personal website of
+					</Heading>
+					<Heading
+						as="h1"
+						size="9"
+						className={cx([
+							'text-transparent',
+							'bg-gradient-to-r',
+							'from-sky-10',
+							'to-pink-9',
+							'bg-clip-text',
+						])}
+					>
+						MAX SYNNOTT
+					</Heading>
+				</Flex>
 
-				<h1
-					className={cx([
-						'font-extrabold',
-						'text-6xl',
-						'text-transparent',
-						'bg-gradient-to-r',
-						'from-sky-500',
-						'to-purple-500',
-						'bg-clip-text',
-					])}
-				>
-					MAX SYNNOTT
-				</h1>
+				<Text className={cx(['max-w-lg'])}>
+					Here I'll do some writing about stuff I find interesting. I
+					might post some photography too idk. ¯\_(ツ)_/¯
+				</Text>
 
-				<p className={cx(['pt-6', 'font-medium'])}>
-					Here I will write about
-				</p>
+				<Flex direction="column" gap="2">
+					<Text>Maybe you'll find something interesting too?</Text>
 
-				<ul
-					className={cx([
-						'flex',
-						'md:flex-row',
-						'flex-col',
-						'md:space-x-6',
-						'space-x-0',
-						'font-extrabold',
-						'pb-6',
-					])}
-				>
-					<li className={cx(['text-blue-500'])}>Programming</li>
-					<li className={cx(['text-pink-500'])}>Travel</li>
-					<li className={cx(['text-yellow-500'])}>DIY</li>
-					<li className={cx(['text-orange-500'])}>Sports</li>
-					<li className={cx(['text-green-500'])}>Adventure</li>
-					<li className={cx(['text-slate-500'])}>and more...</li>
-				</ul>
-
-				<p className={cx(['font-medium'])}>
-					I might post some photography too.
-					<br />I don't know, it's my website, I'm just going to do
-					whatever I find interesting.
-					<br />
-					Maybe you'll find something interesting too?
-					<span className={cx(['text-3xl', 'font-bold'])}>
-						¯\_(ツ)_/¯
-					</span>
-				</p>
-
-				<Link
-					href="/posts"
-					className={cx([
-						'bg-blue-500',
-						'hover:bg-blue-400',
-						'py-2',
-						'px-3',
-						'rounded-lg',
-						'text-white',
-						'text-md',
-						'mt-2',
-						'w-fit',
-					])}
-				>
-					View blog
-				</Link>
-			</div>
-		</div>
+					<Button
+						asChild
+						variant="soft"
+						size="3"
+						className={cx(['w-fit'])}
+						color="sky"
+					>
+						<NextLink href="/posts">
+							<ReaderIcon />
+							View Blog
+						</NextLink>
+					</Button>
+				</Flex>
+			</Flex>
+		</Flex>
 	);
 }

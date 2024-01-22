@@ -8,12 +8,13 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
 import { Inter } from 'next/font/google';
 import { cx } from 'class-variance-authority';
-import * as TooltipPrimitive from '@/components/radix/TooltipPrimitive';
-import { Footer } from '@/components/Footer';
 import { Theme } from '@radix-ui/themes';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
-const interFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const interFont = Inter({
+	subsets: ['latin'],
+	variable: '--font-inter',
+});
 
 export const metadata: Metadata = {
 	description:
@@ -29,15 +30,19 @@ export default function RootLayout({
 	children: React.ReactNode;
 }) {
 	return (
-		<html suppressHydrationWarning lang="en" className={cx(['h-full'])}>
-			<body className={cx([interFont.className, 'h-full'])}>
+		<html
+			suppressHydrationWarning
+			lang="en"
+			className={cx(['h-full', interFont.variable])}
+		>
+			<body className={cx(['h-full'])}>
 				<ThemeProvider attribute="class">
 					<Theme className={cx(['flex', 'flex-col', 'h-full'])}>
 						<Header />
 
 						{children}
 
-						<Footer />
+						{/* <Footer /> */}
 					</Theme>
 				</ThemeProvider>
 
