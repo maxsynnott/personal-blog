@@ -4,7 +4,7 @@ import { FC } from 'react';
 import { PostAuthorSection } from './PostAuthorSection';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { FormatDate } from '@/components/FormatDate';
-import { Flex, Text, Heading, Separator } from '@radix-ui/themes';
+import { Flex, Text, Heading, Separator, Box } from '@radix-ui/themes';
 
 type Props = {
 	post: Omit<PostDocument, 'id'>;
@@ -34,7 +34,9 @@ export const RenderPost: FC<Props> = ({ post }) => {
 
 			<PostAuthorSection post={post} />
 
-			<Separator className={cx(['w-full'])} />
+			<Separator asChild>
+				<Box className={cx(['w-full'])} />
+			</Separator>
 
 			<Heading as="h1" size="8">
 				{post.title}

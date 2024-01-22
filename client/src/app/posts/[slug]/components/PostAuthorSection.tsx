@@ -15,7 +15,7 @@ export const PostAuthorSection: FC<Props> = ({ post }) => {
 	}
 
 	return (
-		<Flex align="center" gap="2">
+		<Flex align="center" gap="4">
 			<AuthorAvatar author={post.author} size="5" radius="full" />
 
 			<Box>
