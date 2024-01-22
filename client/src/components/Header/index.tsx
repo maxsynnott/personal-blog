@@ -13,7 +13,12 @@ export const Header = () => {
 		<HeaderContextProvider>
 			<Box
 				asChild
-				className={cx(['bg-gray-1', 'border-b', 'border-gray-6'])}
+				className={cx([
+					'bg-gray-2',
+					'border-b',
+					'border-gray-5',
+					'z-50',
+				])}
 				position="sticky"
 				top="0"
 			>

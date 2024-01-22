@@ -3,8 +3,9 @@ import { FormatDate } from '@/components/FormatDate';
 import { DateFormat } from '@/enums';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { cx } from 'class-variance-authority';
-import Link from 'next/link';
+import NextLink from 'next/link';
 import { FC } from 'react';
+import { Card, Box, Inset, Text, Heading, Flex } from '@radix-ui/themes';
 
 type Props = {
 	post: Pick<
@@ -18,53 +19,67 @@ export const PostCard: FC<Props> = ({ post }) => {
 		throw new Error('Post author is a number');
 	}
 
+	const href = `/posts/${post.slug}`;
+
 	return (
-		<div className={cx(['flex', 'flex-col', 'space-y-4'])}>
-			<p className={cx('text-xs', 'text-primary-light', 'font-light')}>
-				<FormatDate
-					dateString={post.createdAt}
-					dateFormat={DateFormat.SHORT}
-				/>
-			</p>
+		<Card size="1" variant="ghost" className={cx(['bg-gray-3'])}>
+			<Flex direction="column" height="100%" gap="4">
+				<Box asChild grow="1">
+					<NextLink
+						href={href}
+						className={cx(['hover:text-gray-11'])}
+					>
+						<Inset side="top" pb="current">
+							<img
+								src="https://miro.medium.com/v2/resize:fit:1400/0*HTIjmy_g7zt6I3bD"
+								alt="Bold typography"
+								className={cx([
+									'w-full',
+									'h-full',
+									'object-cover',
+									'h-48',
+								])}
+							/>
+						</Inset>
 
-			<Link
-				href={`/posts/${post.slug}`}
-				className={cx([
-					'hover:text-primary-light',
-					'flex',
-					'flex-col',
-					'space-y-4',
-					'flex-1',
-				])}
-			>
-				<h3 className={cx(['font-medium', 'text-lg', 'line-clamp-2'])}>
-					{post.title}
-				</h3>
+						<Text as="p" size="1" weight="light">
+							<FormatDate
+								dateString={post.createdAt}
+								dateFormat={DateFormat.SHORT}
+							/>
+						</Text>
 
-				<p
-					className={cx([
-						'text-sm',
-						'text-primary-light',
-						'font-light',
-						'line-clamp-3',
-					])}
-				>
-					{post.description}
-				</p>
-			</Link>
+						<Heading as="h3" size="5" weight="medium">
+							{post.title}
+						</Heading>
 
-			<div className={cx(['flex', 'space-x-3', 'items-center'])}>
-				<AuthorAvatar author={post.author} size="sm" />
+						<Text
+							as="p"
+							size="2"
+							className={cx(['line-clamp-5', 'text-gray-12'])}
+							weight="light"
+						>
+							{post.description}
+						</Text>
+					</NextLink>
+				</Box>
 
-				<div>
-					<p className={cx(['font-semibold'])}>
-						{post.author.displayName}
-					</p>
-					<p className={cx(['text-sm', 'text-primary-light'])}>
-						Author
-					</p>
-				</div>
-			</div>
-		</div>
+				<Flex asChild align="center" gap="4">
+					{/* TODO: Replace with author page link */}
+					<NextLink href="#" className={cx(['hover:text-gray-11'])}>
+						<AuthorAvatar author={post.author} radius="full" />
+
+						<Box>
+							<Text as="p" size="2" weight="medium">
+								{post.author.displayName}
+							</Text>
+							<Text as="p" size="2" weight="light">
+								Author
+							</Text>
+						</Box>
+					</NextLink>
+				</Flex>
+			</Flex>
+		</Card>
 	);
 };

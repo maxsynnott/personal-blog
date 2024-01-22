@@ -30,7 +30,7 @@ export const MobileMenu: FC<Props> = ({ links }) => {
 			p="4"
 			pt="2"
 			width="100%"
-			className={cx(['border-b', 'border-gray-6', 'bg-gray-1'])}
+			className={cx(['border-b', 'border-gray-5', 'bg-gray-2'])}
 		>
 			{links.map(({ href, text }) => {
 				const isActive = activeHref === href;
