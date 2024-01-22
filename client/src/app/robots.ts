@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
 			disallow: '/posts/*/live-preview',
 		},
 		sitemap: `${getPublicEnvVar(
-			'NEXT_PUBLIC_CLIENT_BASE_URL'
+			'NEXT_PUBLIC_CLIENT_BASE_URL',
 		)}/sitemap.xml`,
 	};
 }

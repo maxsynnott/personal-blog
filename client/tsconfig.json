@@ -15,14 +15,14 @@
 		"incremental": true,
 		"plugins": [
 			{
-				"name": "next"
-			}
+				"name": "next",
+			},
 		],
 		"paths": {
 			"@/*": ["./src/*"],
-			"@cms/*": ["../cms/*"]
-		}
+			"@cms/*": ["../cms/*"],
+		},
 	},
 	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-	"exclude": ["node_modules"]
+	"exclude": ["node_modules"],
 }

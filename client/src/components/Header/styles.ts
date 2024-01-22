@@ -8,5 +8,5 @@ export const mobileMenuLinkStyle = cva(
 				true: ['bg-accent-9', 'hover:bg-accent-9', 'text-gray-1'],
 			},
 		},
-	}
+	},
 );

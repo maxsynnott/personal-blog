@@ -20,7 +20,7 @@ type CreateSubscriberState =
 
 export const createSubscriber = async (
 	prevState: CreateSubscriberState,
-	formData: FormData
+	formData: FormData,
 ): Promise<CreateSubscriberState> => {
 	const { email } = schema.parse({ email: formData.get('email') });
 

@@ -79,7 +79,7 @@ export const useHeaderContext = () => {
 
 	if (!context) {
 		throw new Error(
-			'useHeaderContext must be used inside the HeaderProvider'
+			'useHeaderContext must be used inside the HeaderProvider',
 		);
 	}
 

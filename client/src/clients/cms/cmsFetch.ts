@@ -24,7 +24,7 @@ const buildPath = ({ path, queryParams }: BuildPathOptions) => {
 
 export const cmsFetch = async (
 	pathOrOptions: Path | BuildPathOptions,
-	options: CmsFetchOptions = {}
+	options: CmsFetchOptions = {},
 ) => {
 	const buildPathOptions =
 		typeof pathOrOptions === 'string'

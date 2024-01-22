@@ -27,13 +27,14 @@ export default function Page() {
 				</Flex>
 
 				<Text as="p" className={cx(['max-w-lg'])}>
-					Here I'll do some writing about stuff I find interesting. I
-					might post some photography too idk. ¯\_(ツ)_/¯
+					Here I{`'`}ll do some writing about stuff I find
+					interesting. I might post some photography too idk.
+					¯\_(ツ)_/¯
 				</Text>
 
 				<Flex direction="column" gap="2">
 					<Text as="p">
-						Maybe you'll find something interesting too?
+						Maybe you{`'`}ll find something interesting too?
 					</Text>
 
 					<Button

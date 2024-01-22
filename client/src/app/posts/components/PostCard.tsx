@@ -4,6 +4,7 @@ import { DateFormat } from '@/enums';
 import { PostDocument } from '@/schemas/cms/PostDocument';
 import { cx } from 'class-variance-authority';
 import NextLink from 'next/link';
+import NextImage from 'next/image';
 import { FC } from 'react';
 import { Card, Box, Inset, Text, Heading, Flex } from '@radix-ui/themes';
 
@@ -28,16 +29,21 @@ export const PostCard: FC<Props> = ({ post }) => {
 						className={cx(['hover:text-gray-11'])}
 					>
 						<Inset side="top" pb="current">
-							<img
-								src="https://miro.medium.com/v2/resize:fit:1400/0*HTIjmy_g7zt6I3bD"
-								alt="Bold typography"
+							<Box
 								className={cx([
-									'w-full',
-									// Maybe this value should be reconsidered
 									'h-48',
-									'object-cover',
+									'w-full',
+									'overflow-hidden',
 								])}
-							/>
+								position={'relative'}
+							>
+								<NextImage
+									src="https://miro.medium.com/v2/resize:fit:1400/0*HTIjmy_g7zt6I3bD"
+									alt="Put a real alt here"
+									fill
+									objectFit="cover"
+								/>
+							</Box>
 						</Inset>
 
 						<Text as="p" size="1" weight="light">

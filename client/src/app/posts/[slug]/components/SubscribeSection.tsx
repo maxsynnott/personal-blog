@@ -19,7 +19,7 @@ export const SubscribeSection: FC = () => {
 
 	useEffect(() => {
 		const localStorageValue = localStorage.getItem(
-			CONTACT_ID_LOCAL_STORAGE_KEY
+			CONTACT_ID_LOCAL_STORAGE_KEY,
 		);
 		const contactId = ContactIdSchema.parse(localStorageValue);
 

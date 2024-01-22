@@ -2,7 +2,7 @@ import { cms } from '@/clients/cms';
 import { cx } from 'class-variance-authority';
 import { PostCard } from './components/PostCard';
 import { Metadata } from 'next';
-import { Flex, Heading, Text, Separator, Grid } from '@radix-ui/themes';
+import { Flex, Heading, Separator, Grid } from '@radix-ui/themes';
 
 export const metadata: Metadata = {
 	title: 'All Posts',
@@ -20,7 +20,7 @@ export default async function Page() {
 				</Heading>
 
 				<Heading as="h2" size="4" weight="light">
-					Maybe you'll find something interesting?
+					Maybe you{`'`}ll find something interesting?
 				</Heading>
 			</Flex>
 

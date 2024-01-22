@@ -15,7 +15,7 @@ const findMany = async (options: FindManyOptions = {}) => {
 		{ path: '/posts', queryParams: options.queryParams },
 		{
 			next: { tags },
-		}
+		},
 	);
 	const postDocumentListResponse = PostDocumentListResponse.parse(response);
 

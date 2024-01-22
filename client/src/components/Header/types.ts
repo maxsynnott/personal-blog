@@ -5,7 +5,7 @@ export type HeaderLinkIsActiveFunctionKey = 'equals' | 'startsWith';
 
 export type HeaderLinkIsActiveFunction = (
 	pathname: string,
-	href: string
+	href: string,
 ) => boolean;
 
 export type HeaderLinkDef = {

@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
 		tags.map((tag) => {
 			revalidateTag(tag);
 			console.log(`Revalidated tag: ${tag}`);
-		})
+		}),
 	);
 
 	return Response.json({ revalidated: true, tags });

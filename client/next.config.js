@@ -4,6 +4,14 @@ const nextConfig = {
 	experimental: {
 		typedRoutes: true,
 	},
+	// TODO: This is temporary and should be replaced with a proper image CDN
+	images: {
+		remotePatterns: [
+			{
+				hostname: '*',
+			},
+		],
+	},
 };
 
 module.exports = nextConfig;
