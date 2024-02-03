@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const PublicEnvironmentVariables = z.object({
 	PAYLOAD_PUBLIC_CLIENT_BASE_URL: z.string(),

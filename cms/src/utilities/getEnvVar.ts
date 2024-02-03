@@ -1,11 +1,11 @@
-import { EnvironmentVariables } from '../schemas/EnvironmentVariables';
+import { EnvironmentVariables } from "../schemas/EnvironmentVariables";
 
 export const getEnvVar = <
 	Key extends keyof EnvironmentVariables,
-	ShouldThrow extends boolean = true
+	ShouldThrow extends boolean = true,
 >(
 	key: Key,
-	shouldThrow?: ShouldThrow
+	shouldThrow?: ShouldThrow,
 ): ShouldThrow extends true
 	? EnvironmentVariables[Key]
 	: EnvironmentVariables[Key] | undefined => {

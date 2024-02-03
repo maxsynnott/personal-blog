@@ -1,10 +1,10 @@
-import type { Config } from 'jest';
+import type { Config } from "jest";
 
 const config: Config = {
 	verbose: true,
-	testEnvironment: 'node',
-	globalSetup: '<rootDir>/src/test/globalSetup.ts',
-	roots: ['<rootDir>/src/test/'],
+	testEnvironment: "node",
+	globalSetup: "<rootDir>/src/test/globalSetup.ts",
+	roots: ["<rootDir>/src/test/"],
 };
 
 export default config;

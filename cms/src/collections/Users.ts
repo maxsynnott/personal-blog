@@ -1,27 +1,27 @@
-import { CollectionConfig } from 'payload/types';
-import { isAuthenticated } from '../access/isAuthenticated';
-import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
+import { CollectionConfig } from "payload/types";
+import { isAuthenticated } from "../access/isAuthenticated";
+import { invalidateClientCacheHook } from "../hooks/invalidateClientCacheHook";
 
 const Users: CollectionConfig = {
-	slug: 'users',
+	slug: "users",
 	auth: true,
 	admin: {
-		useAsTitle: 'displayName',
+		useAsTitle: "displayName",
 	},
 	fields: [
 		{
-			name: 'avatar',
-			type: 'upload',
-			relationTo: 'media',
+			name: "avatar",
+			type: "upload",
+			relationTo: "media",
 		},
 		{
-			name: 'displayName',
-			type: 'text',
+			name: "displayName",
+			type: "text",
 			required: true,
 		},
 		{
-			name: 'email',
-			type: 'email',
+			name: "email",
+			type: "email",
 			required: true,
 			unique: true,
 			access: {

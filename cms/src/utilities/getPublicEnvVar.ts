@@ -1,11 +1,11 @@
-import { PublicEnvironmentVariables } from '../schemas/PublicEnvironmentVariables';
+import { PublicEnvironmentVariables } from "../schemas/PublicEnvironmentVariables";
 
 export const getPublicEnvVar = <
 	Key extends keyof PublicEnvironmentVariables,
-	ShouldThrow extends boolean = true
+	ShouldThrow extends boolean = true,
 >(
 	key: Key,
-	shouldThrow?: ShouldThrow
+	shouldThrow?: ShouldThrow,
 ): ShouldThrow extends true
 	? PublicEnvironmentVariables[Key]
 	: PublicEnvironmentVariables[Key] | undefined => {

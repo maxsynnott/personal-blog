@@ -1,8 +1,8 @@
-import { GeneratedTypes, Payload } from 'payload';
-import { Endpoint, PayloadHandler, Plugin } from 'payload/config';
+import { GeneratedTypes, Payload } from "payload";
+import { Endpoint, PayloadHandler, Plugin } from "payload/config";
 
 type HealthcheckPluginOptions = Partial<
-	Pick<Endpoint, 'root' | 'method' | 'path' | 'handler'>
+	Pick<Endpoint, "root" | "method" | "path" | "handler">
 > & { enabled?: boolean };
 
 const DEFAULT_HANDLER: PayloadHandler = (req, res) => {
@@ -12,8 +12,8 @@ const DEFAULT_HANDLER: PayloadHandler = (req, res) => {
 export const healthcheckPlugin = ({
 	enabled = true,
 	root = true,
-	method = 'get',
-	path = '/healthcheck',
+	method = "get",
+	path = "/healthcheck",
 	handler = DEFAULT_HANDLER,
 }: HealthcheckPluginOptions = {}): Plugin => {
 	if (!enabled) return (incomingConfig) => incomingConfig;

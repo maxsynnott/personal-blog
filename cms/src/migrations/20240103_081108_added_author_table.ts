@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "drizzle-orm";
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 CREATE TABLE IF NOT EXISTS "posts_rels" (
 	"id" serial PRIMARY KEY NOT NULL,
@@ -72,11 +72,10 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 ALTER TABLE "_posts_v_rels" DROP CONSTRAINT "_posts_v_rels_authors_id_authors_id_fk";
 
@@ -84,5 +83,4 @@ DROP TABLE "posts_rels";
 DROP TABLE "authors" CASCADE;
 DROP TABLE "authors_rels";
 ALTER TABLE "_posts_v_rels" DROP COLUMN IF EXISTS "authors_id";`);
-
-};
+}

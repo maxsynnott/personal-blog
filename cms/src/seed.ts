@@ -1,44 +1,44 @@
 // TODO: This file is a mess and needs to be refactored
 
-import { Payload } from 'payload';
-import path from 'path';
-import { Post } from './payload-types';
+import path from "path";
+import { Payload } from "payload";
+import { Post } from "./payload-types";
 
-const USER_EMAIL = 'admin@example.com';
+const USER_EMAIL = "admin@example.com";
 const DEFAULT_USER = {
-	email: 'admin@example.com',
-	password: 'password',
-	displayName: 'Max Synnott',
+	email: "admin@example.com",
+	password: "password",
+	displayName: "Max Synnott",
 };
 
 export const seed = async (payload: Payload) => {
-	console.log('Seeding database...');
+	console.log("Seeding database...");
 
 	let {
 		docs: [avatarMedia],
 	} = await payload.find({
-		collection: 'media',
+		collection: "media",
 		where: {
 			filename: {
-				contains: 'example-avatar.jpg',
+				contains: "example-avatar.jpg",
 			},
 		},
 		pagination: false,
 	});
 	if (!avatarMedia) {
 		avatarMedia = await payload.create({
-			collection: 'media',
+			collection: "media",
 			data: {
-				alt: 'doggo',
+				alt: "doggo",
 			},
-			filePath: path.resolve(__dirname, '../example-avatar.jpg'),
+			filePath: path.resolve(__dirname, "../example-avatar.jpg"),
 		});
 	}
 
 	let {
 		docs: [user],
 	} = await payload.find({
-		collection: 'users',
+		collection: "users",
 		where: {
 			email: {
 				equals: USER_EMAIL,
@@ -48,7 +48,7 @@ export const seed = async (payload: Payload) => {
 	});
 	if (!user) {
 		user = await payload.create({
-			collection: 'users',
+			collection: "users",
 			data: {
 				...DEFAULT_USER,
 				avatar: avatarMedia.id,
@@ -57,7 +57,7 @@ export const seed = async (payload: Payload) => {
 	}
 
 	const { docs: posts } = await payload.find({
-		collection: 'posts',
+		collection: "posts",
 		pagination: false,
 	});
 
@@ -75,16 +75,16 @@ export const seed = async (payload: Payload) => {
 					title,
 					description,
 				},
-				_status: 'published',
+				_status: "published",
 			};
 
 			const newPost = await payload.create({
-				collection: 'posts',
+				collection: "posts",
 				data,
 			});
 			posts.push(newPost);
 		}
 	}
 
-	console.log('Database seeded!');
+	console.log("Database seeded!");
 };

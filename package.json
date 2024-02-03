@@ -1,0 +1,13 @@
+{
+	"name": "personal-blog",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"devDependencies": {
+		"@biomejs/biome": "1.5.3"
+	},
+	"scripts": {},
+	"keywords": [],
+	"author": "",
+	"license": "ISC"
+}

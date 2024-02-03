@@ -1,14 +1,14 @@
-import axios from 'axios';
-import { CLIENT_API_BASE_URL } from '../constants';
-import { PayloadRequest } from 'payload/types';
+import axios from "axios";
+import { PayloadRequest } from "payload/types";
+import { CLIENT_API_BASE_URL } from "../constants";
 
 export const invalidateClientCacheHook = async (args: {
 	req: PayloadRequest;
 }) => {
-	if (args.req.query?.autosave === 'true') return;
+	if (args.req.query?.autosave === "true") return;
 
 	// In the future these tags can be dynamically generated based on the content for more fine-grained invalidation
-	const tags = ['cms'];
+	const tags = ["cms"];
 
 	try {
 		await axios.post(
@@ -18,10 +18,9 @@ export const invalidateClientCacheHook = async (args: {
 				headers: {
 					authorization: `Bearer ${process.env.REVALIDATE_API_TOKEN}`,
 				},
-			}
+			},
 		);
 	} catch (error) {
-		console.log('Error:');
-		console.error(error);
+		console.log("Error:");
 	}
 };

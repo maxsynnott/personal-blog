@@ -1,4 +1,4 @@
-import { PublicEnvironmentVariables } from '../schemas/PublicEnvironmentVariables';
+import { PublicEnvironmentVariables } from "../schemas/PublicEnvironmentVariables";
 
 export const validatePublicEnvVars = () => {
 	// "Note that dynamic lookups will not be inlined" from: https://nextjs.org/docs/pages/building-your-application/configuring/environment-variables#bundling-environment-variables-for-the-browser
@@ -7,10 +7,8 @@ export const validatePublicEnvVars = () => {
 		keyof PublicEnvironmentVariables,
 		string | undefined
 	> = {
-		PAYLOAD_PUBLIC_CLIENT_BASE_URL:
-			process.env.PAYLOAD_PUBLIC_CLIENT_BASE_URL,
-		PAYLOAD_PUBLIC_SERVER_BASE_URL:
-			process.env.PAYLOAD_PUBLIC_SERVER_BASE_URL,
+		PAYLOAD_PUBLIC_CLIENT_BASE_URL: process.env.PAYLOAD_PUBLIC_CLIENT_BASE_URL,
+		PAYLOAD_PUBLIC_SERVER_BASE_URL: process.env.PAYLOAD_PUBLIC_SERVER_BASE_URL,
 		PAYLOAD_PUBLIC_ENABLE_AUTOLOGIN:
 			process.env.PAYLOAD_PUBLIC_ENABLE_AUTOLOGIN,
 	};

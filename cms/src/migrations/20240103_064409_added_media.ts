@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "drizzle-orm";
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 CREATE TABLE IF NOT EXISTS "media" (
 	"id" serial PRIMARY KEY NOT NULL,
@@ -25,12 +25,10 @@ CREATE TABLE IF NOT EXISTS "media" (
 
 CREATE INDEX IF NOT EXISTS "created_at_idx" ON "media" ("created_at");
 CREATE INDEX IF NOT EXISTS "sizes_thumbnail_filename_idx" ON "media" ("sizes_thumbnail_filename");`);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DROP TABLE "media";`);
-
-};
+}

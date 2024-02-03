@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "drizzle-orm";
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DO $$ BEGIN
  CREATE TYPE "enum_users_roles" AS ENUM('admin', 'user');
@@ -34,11 +34,10 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DROP TABLE "users_roles";
 DROP INDEX IF EXISTS "sub_idx";
@@ -50,5 +49,4 @@ ALTER TABLE "users" ADD COLUMN "login_attempts" numeric;
 ALTER TABLE "users" ADD COLUMN "lock_until" timestamp(3) with time zone;
 ALTER TABLE "users" DROP COLUMN IF EXISTS "display_name";
 ALTER TABLE "users" DROP COLUMN IF EXISTS "sub";`);
-
-};
+}

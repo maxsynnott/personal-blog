@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "drizzle-orm";
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 ALTER TABLE "posts" ADD COLUMN "description" varchar;
 ALTER TABLE "posts" ADD COLUMN "meta_title" varchar;
@@ -24,11 +24,10 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 ALTER TABLE "posts_rels" DROP CONSTRAINT "posts_rels_media_id_media_id_fk";
 
@@ -42,5 +41,4 @@ ALTER TABLE "_posts_v" DROP COLUMN IF EXISTS "version_description";
 ALTER TABLE "_posts_v" DROP COLUMN IF EXISTS "version_meta_title";
 ALTER TABLE "_posts_v" DROP COLUMN IF EXISTS "version_meta_description";
 ALTER TABLE "_posts_v_rels" DROP COLUMN IF EXISTS "media_id";`);
-
-};
+}

@@ -1,26 +1,26 @@
-import { CollectionConfig } from 'payload/types';
-import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
+import { CollectionConfig } from "payload/types";
+import { invalidateClientCacheHook } from "../hooks/invalidateClientCacheHook";
 
 // TODO: This should be refactored to use an upload adapter
 
 const Media: CollectionConfig = {
-	slug: 'media',
+	slug: "media",
 	fields: [
 		{
-			name: 'alt',
-			type: 'text',
+			name: "alt",
+			type: "text",
 		},
 	],
 	upload: {
-		staticURL: '/media',
-		staticDir: 'media',
-		mimeTypes: ['image/*'],
+		staticURL: "/media",
+		staticDir: "media",
+		mimeTypes: ["image/*"],
 		imageSizes: [
 			{
-				name: 'thumbnail',
+				name: "thumbnail",
 				width: 400,
 				height: 300,
-				position: 'centre',
+				position: "centre",
 			},
 		],
 		crop: true,
@@ -28,7 +28,7 @@ const Media: CollectionConfig = {
 		resizeOptions: {
 			withoutEnlargement: false,
 		},
-		adminThumbnail: 'thumbnail',
+		adminThumbnail: "thumbnail",
 	},
 	access: {
 		// TODO: This should probably be tightened

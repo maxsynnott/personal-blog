@@ -1,8 +1,8 @@
-import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
-import { sql } from 'drizzle-orm'
+import { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "drizzle-orm";
 
 export async function up({ payload }: MigrateUpArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DO $$ BEGIN
  CREATE TYPE "enum_posts_status" AS ENUM('draft', 'published');
@@ -60,15 +60,13 @@ EXCEPTION
  WHEN duplicate_object THEN null;
 END $$;
 `);
-
-};
+}
 
 export async function down({ payload }: MigrateDownArgs): Promise<void> {
-await payload.db.drizzle.execute(sql`
+	await payload.db.drizzle.execute(sql`
 
 DROP TABLE "_posts_v" CASCADE;
 DROP TABLE "_posts_v_rels";
 ALTER TABLE "posts" ALTER COLUMN "slug" SET NOT NULL;
 ALTER TABLE "posts" DROP COLUMN IF EXISTS "_status";`);
-
-};
+}

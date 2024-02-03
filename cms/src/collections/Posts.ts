@@ -1,39 +1,39 @@
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
-import { CollectionConfig } from 'payload/types';
-import { invalidateClientCacheHook } from '../hooks/invalidateClientCacheHook';
-import { LEXICAL_EDITOR_DEFAULT_CONFIG } from '../constants';
-import { User } from 'payload/auth';
+import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { User } from "payload/auth";
+import { CollectionConfig } from "payload/types";
+import { LEXICAL_EDITOR_DEFAULT_CONFIG } from "../constants";
+import { invalidateClientCacheHook } from "../hooks/invalidateClientCacheHook";
 
 const Posts: CollectionConfig = {
-	slug: 'posts',
+	slug: "posts",
 	admin: {
-		useAsTitle: 'title',
+		useAsTitle: "title",
 	},
 	fields: [
 		{
-			name: 'author',
-			type: 'relationship',
-			relationTo: 'users',
+			name: "author",
+			type: "relationship",
+			relationTo: "users",
 			hasMany: false,
 			required: true,
 			defaultValue: ({ user }: { user?: User }) => user?.id ?? null,
 		},
-		{ name: 'slug', type: 'text', required: true, unique: true },
+		{ name: "slug", type: "text", required: true, unique: true },
 		{
-			name: 'title',
-			type: 'text',
+			name: "title",
+			type: "text",
 			required: true,
-			defaultValue: 'Default title',
+			defaultValue: "Default title",
 		},
 		{
-			name: 'description',
-			type: 'textarea',
+			name: "description",
+			type: "textarea",
 			required: true,
-			defaultValue: 'Default description',
+			defaultValue: "Default description",
 		},
 		{
-			name: 'body',
-			type: 'richText',
+			name: "body",
+			type: "richText",
 			editor: lexicalEditor(LEXICAL_EDITOR_DEFAULT_CONFIG),
 		},
 	],
@@ -46,7 +46,7 @@ const Posts: CollectionConfig = {
 			// to only those where `_status` is equal to `published`
 			return {
 				_status: {
-					equals: 'published',
+					equals: "published",
 				},
 			};
 		},
