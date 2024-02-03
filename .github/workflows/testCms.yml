@@ -48,7 +48,10 @@ jobs:
                   key: cms-npm-${{ hashFiles('cms/package-lock.json') }}
                   restore-keys: cms-npm-
 
-            - name: Install dependencies
+            - name: Install project dependencies
+              run: npm ci
+
+            - name: Install cms dependencies
               working-directory: ./cms
               run: npm ci
 
@@ -58,9 +61,9 @@ jobs:
               working-directory: ./cms
               run: cp .env.test .env
 
-            - name: Lint
+            - name: Run biome
               working-directory: ./cms
-              run: npm run lint
+              run: npm run biome:ci
 
             - name: Test
               working-directory: ./cms

@@ -24,7 +24,8 @@
 		"format": "biome format .",
 		"format:fix": "biome format . --apply",
 		"check": "biome check .",
-		"check:fix": "biome check . --apply"
+		"check:fix": "biome check . --apply",
+		"biome:ci": "biome ci ."
 	},
 	"dependencies": {
 		"@payloadcms/bundler-vite": "^0.1.6",
