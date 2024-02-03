@@ -1,0 +1,6 @@
+pre-commit:
+  commands:
+    check:
+      root: cms/
+      glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}"
+      run: biome check --no-errors-on-unmatched --files-ignore-unknown=true .

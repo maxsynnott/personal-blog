@@ -18,7 +18,6 @@
 		"pretest": "DATABASE_URI=postgres://user:password@127.0.0.1:5433/payload_test payload migrate",
 		"test": "jest --forceExit --detectOpenHandles",
 		"posttest": "DATABASE_URI=postgres://user:password@127.0.0.1:5433/payload_test payload migrate:reset",
-
 		"lint": "biome lint .",
 		"lint:fix": "biome lint . --write",
 		"format": "biome format .",
