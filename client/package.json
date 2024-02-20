@@ -16,7 +16,7 @@
 		"@radix-ui/react-separator": "^1.0.3",
 		"@radix-ui/react-tooltip": "^1.0.7",
 		"@radix-ui/themes": "^2.0.3",
-		"@vercel/analytics": "^1.1.2",
+		"@vercel/analytics": "^1.2.2",
 		"@vercel/speed-insights": "^1.0.7",
 		"class-variance-authority": "^0.7.0",
 		"dayjs": "^1.11.10",
