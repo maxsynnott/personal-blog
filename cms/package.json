@@ -29,7 +29,7 @@
 	"dependencies": {
 		"@payloadcms/bundler-vite": "^0.1.6",
 		"@payloadcms/db-postgres": "^0.x",
-		"@payloadcms/plugin-seo": "^2.2.0",
+		"@payloadcms/plugin-seo": "^2.3.0",
 		"@payloadcms/richtext-lexical": "^0.5.2",
 		"axios": "^1.6.5",
 		"cookie-parser": "^1.4.6",
