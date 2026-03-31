@@ -40,7 +40,7 @@
 		"jose": "^5.2.0",
 		"passport": "^0.7.0",
 		"payload": "^2.7.0",
-		"zod": "^3.22.4"
+		"zod": "^4.3.6"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.23.7",
