@@ -27,7 +27,7 @@
 		"biome:ci": "biome ci ."
 	},
 	"dependencies": {
-		"@payloadcms/bundler-vite": "^0.1.6",
+		"@payloadcms/bundler-vite": "^0.1.7",
 		"@payloadcms/db-postgres": "^0.x",
 		"@payloadcms/plugin-seo": "^2.2.0",
 		"@payloadcms/richtext-lexical": "^0.5.2",
