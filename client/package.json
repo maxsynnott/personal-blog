@@ -21,7 +21,7 @@
 		"class-variance-authority": "^0.7.0",
 		"dayjs": "^1.11.10",
 		"just-omit": "^2.2.0",
-		"next": "14.1.0",
+		"next": "16.2.6",
 		"next-themes": "^0.2.1",
 		"qs": "^6.11.2",
 		"radix-themes-tw": "^0.1.3",
